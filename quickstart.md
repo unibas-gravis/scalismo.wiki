@@ -24,9 +24,9 @@ resolvers ++= Seq(
 
 libraryDependencies ++=
   Seq( 
-            "ch.unibas.cs.gravis" %% "scalismo" % "0.7.+",
-            "ch.unibas.cs.gravis" % "scalismo-native-all" % "2.0.+",
-            "ch.unibas.cs.gravis" %% "scalismo-ui" % "0.3.+"
+            "ch.unibas.cs.gravis" %% "scalismo" % "0.8.+",
+            "ch.unibas.cs.gravis" % "scalismo-native-all" % "2.1.+",
+            "ch.unibas.cs.gravis" %% "scalismo-ui" % "0.4.+"
   )
 ```
 
@@ -109,12 +109,12 @@ val lowRankGP = LowRankGaussianProcess.approximateGP(
 We can sample random function (i.e. vector fields) from the resulting 
 ```randomFun``` by calling
 
-```
+```scala
 val randomFun = lowRankGP.sample
 ```
 
 ```randomFun``` is a proper function, which we can evaluate on any point in 3D. For example, we can call
-```
+```scala
 val aRandomValue = randomFun(Point(7.0f, 15.0f, 1.0f))
 ``` 
 to evaluate it at the point (7, 15, 1). Note that we represent all the coordinate values by Floats (and therefore we need the suffix f in the definition of points).
@@ -124,7 +124,7 @@ The resulting Gaussian process can now be used to define a shape model, by apply
 val shapeModel = StatisticalMeshModel(referenceMesh, lowRankGP)
 ```
 To get a feeling of the shape variations that this model represent, it is best to visualize it in the graphical user interface by calling 
-```
+```scala
 ui.show(shapeModel, "faceModel")
 ```
 *To visualize the shape variations, click on the instance object of the face model in the scene tree. You can sample random functions by clicking the random button, or explore the shape space more efficiently by changing the sliders. (You may want to hide or delete the reference mesh that you visualized in the previous step. To delete the object, simple select the object and delete it.)*
@@ -153,7 +153,7 @@ val regConfig = RegistrationConfiguration(
   metric = MeanSquaresMetric(evaluationSampler),
   transformationSpace = GaussianProcessTransformationSpace(lowRankGP),
   regularizationWeight = 1e-8,
-  regularizer = RKHSNormRegularizer
+  regularizer = L2Regularizer
 )
 ```
 The evaluationSampler indicates where the metric will be evaluated to define the goodness of the model fit. In this case we choose a randomMeshSampler, which returns uniformely sampled points of the mesh. Combining this sampling strategy with a GradientDescentOptimizer corresponds to performing stochastic gradient descent optimization. As admissible transformations for the registration, we choose the transformations represented by our ```lowRankGP```.
