@@ -34,8 +34,6 @@ Note that in case you are handling large data files, you might want to increase 
 
     java -Xmx3g -jar scalismoLab.jar
 
-Also, we recommend to restart the program for each exercise to avoid crashes.
-
 **That's it. You are now all set.** 
 If you want to, you can now switch to Scalismo Lab and go through the **Readme** document that will give you more details on the usage of Scalismo Lab. This can be found in the Menu bar -> Documents -> Readme
 
