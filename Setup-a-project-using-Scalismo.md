@@ -36,4 +36,4 @@ Running ```sbt``` in this folder will setup the scalismo project as well as the 
 
 ## Quick tour of Scalismo
 
-For a quick tour of Scalismo's capabilities, follow this [short tutorial](https://github.com/unibas-gravis/activator-scalismo-seed/wiki/Quickstart) that will guide you through the task of creating shape models using Gaussian processes, and fitting this model to a mesh using Scalismo's registration framework. 
+For a quick tour of Scalismo's capabilities, follow this [quickstart](https://github.com/unibas-gravis/activator-scalismo-seed/wiki/Quickstart) guide that will guide you through the task of creating shape models using Gaussian processes, and fitting this model to a mesh using Scalismo's registration framework. 
