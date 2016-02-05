@@ -32,9 +32,9 @@ libraryDependencies ++=
   )
 ```
 
-Running ```sbt``` in this folder will setup the scalismo project as well as the graphical environment (called scalismo-ui).
-
 Note that Scalismo works best together with a GUI toolkit, scalismo-ui (which is currently not open source), which allows you to quickly visualize shapes and shape models. 
+
+Running ```sbt``` in this folder will setup the scalismo project as well as the graphical environment (called scalismo-ui).
 
 ## Quick tour of Scalismo
 
