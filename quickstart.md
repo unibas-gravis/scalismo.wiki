@@ -4,6 +4,9 @@
 In this quickstart guide, we will guide you through the task of creating shape models using Gaussian processes, and to fit this model to a mesh using scalismo's registration framework. 
 
 In the following, we assume that you successfully [set up](https://github.com/unibas-gravis/scalismo/wiki/Setup-a-project-using-Scalismo) a project making use of Scalismo.
+
+In case you started your own sbt project from scratch (and did not use the seed project), please download and extract the example data [here](http://shapemodelling.cs.unibas.ch/data/face-data.zip).
+
 ## How to run the code below 
 
 The example code below can be run in two ways:
