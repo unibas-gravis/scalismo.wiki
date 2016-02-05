@@ -8,8 +8,6 @@ This provides you with a minimal skeleton project containing all the necessary c
 ### Creating an sbt project from scratch
 Follow these instructions if you wish to start your sbt project from scratch instead of using the seed project.
 
-Create an empty directory and extract the example data, which you can download [here](http://shapemodelling.cs.unibas.ch:/data/face-data.zip).
-
 Create a file ```build.sbt``` and paste the following build definition:
 ```sbt
 organization  := "ch.unibas.cs.gravis"
