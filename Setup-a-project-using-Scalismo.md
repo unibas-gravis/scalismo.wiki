@@ -1,7 +1,7 @@
 We assume that you have ```sbt``` already installed. If not, please follow the instructions given [here](http://www.scala-sbt.org/release/tutorial/Setup.html).
 
 ### Using the [seed project](https://github.com/unibas-gravis/activator-scalismo-seed)
-The easiest way to create a project making use of Scalismo is then to clone this [seed project].(https://github.com/unibas-gravis/activator-scalismo-seed)
+The easiest way to create a project making use of Scalismo is then to clone this [seed project](https://github.com/unibas-gravis/activator-scalismo-seed).
 
 This provides you with a minimal skeleton project containing all the necessary configuration such that you can start coding your application on top of Scalismo.
 
