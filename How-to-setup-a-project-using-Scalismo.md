@@ -1,0 +1,39 @@
+We assume that you have ```sbt``` already installed. If not, please follow the instructions given [here](http://www.scala-sbt.org/release/tutorial/Setup.html).
+
+### Using the seed project
+The easiest way to create a project making use of Scalismo is then to clone this [seed project](https://github.com/unibas-gravis/activator-scalismo-seed)
+
+This provides you with a minimal skeleton project, containing all the necessary configuration such that you can start coding your application on top of Scalismo.
+
+### Creating an sbt project from scratch
+Follow these instructions if you wish to start your sbt project from scratch instead of using the seed project.
+
+Create an empty directory and extract the example data, which you can download [here](http://shapemodelling.cs.unibas.ch:/data/face-data.zip).
+
+Create a file ```build.sbt``` and paste the following build definition:
+```sbt
+organization  := "ch.unibas.cs.gravis"
+
+version       := "0.1"
+
+name := "scalismo-quickstart"
+
+scalaVersion  := "2.11.7"
+
+resolvers ++= Seq(
+          "shapemodelling unibas" at "http://shapemodelling.cs.unibas.ch/repository/public"
+          )
+
+libraryDependencies ++=
+  Seq( 
+            "ch.unibas.cs.gravis" %% "scalismo" % "0.10.+",
+            "ch.unibas.cs.gravis" % "scalismo-native-all" % "3.0.+",
+            "ch.unibas.cs.gravis" %% "scalismo-ui" % "0.6.+"
+  )
+```
+
+Running ```sbt``` in this folder will setup the scalismo project as well as the graphical environment (called scalismo-ui).
+
+## Quick tour of Scalismo
+
+For a quick tour of Scalismo's capabilities, follow this [short tutorial](https://github.com/unibas-gravis/activator-scalismo-seed/wiki/Quickstart) that will guide you through the task of creating shape models using Gaussian processes, and fitting this model to a mesh using Scalismo's registration framework. 
