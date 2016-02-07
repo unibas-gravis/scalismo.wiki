@@ -13,7 +13,7 @@ The example code below can be run in two ways:
 
 * To run in the REPL: type ```console``` in the sbt prompt and copy paste the bits of code below into the REPL
 
-* To run in a standalone application: copy the bits of code below into a file similar to [this example](https://github.com/unibas-gravis/activator-scalismo-seed/blob/master/src/main/scala/ch/unibas/cs/gravis/scalismo/ExampleApp.scala).
+* To run in a standalone application: copy the bits of code below into a file similar to [this example](https://github.com/unibas-gravis/activator-scalismo-seed/blob/master/src/main/scala/com/example/ExampleApp.scala).
 
 ## Preparing the environment
 
