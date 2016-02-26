@@ -41,3 +41,6 @@ If you want to, you can now switch to Scalismo Lab and go through the **Readme**
 All the tutorial documents are directly accessible from within Scalismo Lab under: 
  
 Menu bar-> Documents -> Fast track
+
+### Acknowledgement:
+The Scalismo Lab code and result pane windows make use of the excellent [ScalaInterpreterPane](https://github.com/Sciss/ScalaInterpreterPane) project. Thanks to Hanns Holger Rutz for making it available.
