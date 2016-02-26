@@ -43,4 +43,4 @@ All the tutorial documents are directly accessible from within Scalismo Lab unde
 Menu bar-> Documents -> Fast track
 
 ### Acknowledgement:
-The Scalismo Lab code and result pane windows make use of the excellent [ScalaInterpreterPane](https://github.com/Sciss/ScalaInterpreterPane) project. Thanks to Hanns Holger Rutz for making it available.
+The Scalismo Lab code and result pane make use of the excellent [ScalaInterpreterPane](https://github.com/Sciss/ScalaInterpreterPane) project. Thanks to Hanns Holger Rutz for making it available.
