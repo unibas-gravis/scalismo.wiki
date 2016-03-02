@@ -42,5 +42,8 @@ All the tutorial documents are directly accessible from within Scalismo Lab unde
  
 Menu bar-> Documents -> Fast track
 
+### Moving from Scalismo Lab to a standalone Scalismo application:
+In case you wrote a script in Scalismo Lab that you would like to turn into a standalone Scala application that uses Scalismo as a library, follow the instructions on [this page](From a Scalismo Lab script to a Scalismo application).
+
 ### Acknowledgement:
 The Scalismo Lab code and result pane make use of the excellent [ScalaInterpreterPane](https://github.com/Sciss/ScalaInterpreterPane) project. Thanks to Hanns Holger Rutz for making it available.
