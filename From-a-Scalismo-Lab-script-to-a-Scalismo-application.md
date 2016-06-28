@@ -104,6 +104,6 @@ Therefore, when writing your own Scalismo application, make sure to include this
     ```scala
     ui.show(mesh, "face")
     ```
-    The same holds for other GUI interactions: *getLandmarksOf(..)* becomes *ui.getLandmarksOf(..)*, etc.
+    The same holds for other GUI interactions.
 
 That's it! Apart from these few conversion details, all the rest of the code should work without any need for change.
