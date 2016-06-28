@@ -115,7 +115,8 @@ ui.show(shapeModel, "faceModel")
 We can now use this model to perform a registration of a target mesh. First, we load the target mesh and display it.
 ```scala
 val targetMesh = MeshIO.readMesh(new File("data/face-2.stl")).get
-ui.show(targetMesh, "targetMesh")
+val meshView = ui.show(targetMesh, "targetMesh")
+meshView.color = java.awt.Color.PINK
 ```
 
 *To visualize a registration, it is best to change the perspective in the graphical user interface to "orthogonal slices". You can find this functionality in the "tools" menu.*
