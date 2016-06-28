@@ -160,7 +160,7 @@ Before running the registration, we change the iterator such that when we run it
 ```scala
 val resultIterator = for ((it, itnum) <- regIterator.zipWithIndex) yield {
   println(s"object value in iteration $itnum is ${it.optimizerState.value}")
-  ui.setCoefficientsOf("faceModel", it.registrationResult.parameters)
+  modelView.shapeTransformationView.coefficients = it.registrationResult.parameters
   it.registrationResult
 }
 ```
@@ -191,4 +191,3 @@ To check this last point, we warp the reference mesh with the ```finalTransform`
 val regResult = referenceMesh.transform(finalTransform)
 ui.show(regResult, "projection")
 ```
-
