@@ -33,8 +33,8 @@ as a first command.
 
 Now we are ready to start up the visualization tool.
 ```scala
-import scalismo.ui.api.SimpleAPI
-val ui = SimpleAPI.ScalismoUI()
+import scalismo.ui.api.ScalismoUI
+val ui = ScalismoUI()
 ```
 
 ## Loading and visualizing a mesh
