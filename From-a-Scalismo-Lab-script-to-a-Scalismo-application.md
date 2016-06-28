@@ -65,7 +65,7 @@ turns into:
 package com.example
 
 import scalismo.io.MeshIO
-import scalismo.ui.api.SimpleAPI.ScalismoUI
+import scalismo.ui.api.ScalismoUI
 import java.io.File
 
 object ExampleApp {
