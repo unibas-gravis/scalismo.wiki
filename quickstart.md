@@ -107,7 +107,8 @@ val shapeModel = StatisticalMeshModel(referenceMesh, lowRankGP)
 To get a feeling of the shape variations that this model represent, it is best to visualize it in the graphical user interface by calling 
 
 ```scala
-ui.show(shapeModel, "faceModel")
+val modelGroup = ui.createGroup("modelGroup")
+val modelView = ui.show(modelGroup, shapeModel, "faceModel")
 ```
 *To visualize the shape variations, click on the instance object of the face model in the scene tree. You can sample random functions by clicking the random button, or explore the shape space more efficiently by changing the sliders. (You may want to hide or delete the reference mesh that you visualized in the previous step. To delete the object, simple select the object and delete it.)*
 
@@ -190,5 +191,4 @@ To check this last point, we warp the reference mesh with the ```finalTransform`
 val regResult = referenceMesh.transform(finalTransform)
 ui.show(regResult, "projection")
 ```
-
 
