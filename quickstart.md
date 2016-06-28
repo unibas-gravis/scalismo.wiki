@@ -177,7 +177,7 @@ The ```registrationTransform``` will result in a surface that approximates the t
 Sometimes, we rather want to have an exact representation of the target mesh.This can be achieved by defining a projection function, which projects each point onto its closest point on the target. 
 ```scala
 val projection = (pt : Point[_3D]) => {
-  targetMesh.findClosestPoint(pt).point
+  targetMesh.pointSet.findClosestPoint(pt).point
 }
 ```
 
