@@ -1,4 +1,4 @@
-# Scalismo Lab and tutorial
+# Scalismo Lab and tutorial (for Scalismo version 0.10)
 
 Welcome to Scalismo Lab! In this environment simple Scalismo programming can be done, with no IDE required.
 
