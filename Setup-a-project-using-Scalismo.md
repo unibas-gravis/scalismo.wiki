@@ -26,11 +26,16 @@ libraryDependencies ++=
   Seq( 
             "ch.unibas.cs.gravis" %% "scalismo" % "0.12.+",
             "ch.unibas.cs.gravis" % "scalismo-native-all" % "3.0.+",
-            "ch.unibas.cs.gravis" %% "scalismo-ui" % "0.8.+"
+            "ch.unibas.cs.gravis" %% "scalismo-ui" % "0.8.+",
+            "ch.unibas.cs.gravis" %% "scalismo-ui" % "0.8.+",
+            "ch.unibas.cs.gravis" %% "scalismo-sampling" % "0.3.+"
   )
 ```
 
 Note that Scalismo works best together with a GUI toolkit, scalismo-ui (which is currently not open source), which allows you to quickly visualize shapes and shape models. 
+
+Also, if you want to use the Scalismo-sampling package that implements Markov Chain Monte Carlo abstractions and the Metropolis Hastings algorithm, please make sure to include the scalismo-sampling dependency as above.
+
 
 Running ```sbt``` in this folder will setup the scalismo project as well as the graphical environment (called scalismo-ui).
 
