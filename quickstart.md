@@ -66,7 +66,7 @@ import scalismo.statisticalmodel._
 import scalismo.kernels._
 
 val mean = VectorField(RealSpace[_3D], (_ : Point[_3D]) => Vector.zeros[_3D])
-val kernel = UncorrelatedKernel[_3D](GaussianKernel(sigma = 40) * 50.0)
+val kernel = DiagonalKernel[_3D](GaussianKernel(sigma = 40) * 50.0, 3)
 val gp = GaussianProcess(mean, kernel)
 ```
 
