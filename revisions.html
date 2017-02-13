@@ -1,0 +1,5049 @@
+
+
+
+
+<!DOCTYPE html>
+<html lang="en" class=" is-u2f-enabled">
+  <head prefix="og: http://ogp.me/ns# fb: http://ogp.me/ns/fb# object: http://ogp.me/ns/object# article: http://ogp.me/ns/article# profile: http://ogp.me/ns/profile#">
+    <meta charset='utf-8'>
+    <meta content="origin-when-cross-origin" name="referrer" />
+
+    <link crossorigin="anonymous" href="https://assets-cdn.github.com/assets/frameworks-298818692f75de57d67115ca5a0c1f983d1d5ad302774216c297495f46f0a3da.css" media="all" rel="stylesheet" />
+    <link crossorigin="anonymous" href="https://assets-cdn.github.com/assets/github-f2ee858ff3f474b11af4e26e9cb0c2643d23f99dcf4b55d1952b784887cdd0f9.css" media="all" rel="stylesheet" />
+    
+    
+    
+    
+
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta http-equiv="Content-Language" content="en">
+    <meta name="viewport" content="width=device-width">
+    
+    <title>Revisions · ShapeCompletionTutorial.scala</title>
+    <link rel="search" type="application/opensearchdescription+xml" href="/opensearch.xml" title="GitHub">
+    <link rel="fluid-icon" href="https://gist.github.com/fluidicon.png" title="GitHub">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="apple-touch-icon" sizes="57x57" href="/apple-touch-icon-57x57.png">
+    <link rel="apple-touch-icon" sizes="60x60" href="/apple-touch-icon-60x60.png">
+    <link rel="apple-touch-icon" sizes="72x72" href="/apple-touch-icon-72x72.png">
+    <link rel="apple-touch-icon" sizes="76x76" href="/apple-touch-icon-76x76.png">
+    <link rel="apple-touch-icon" sizes="114x114" href="/apple-touch-icon-114x114.png">
+    <link rel="apple-touch-icon" sizes="120x120" href="/apple-touch-icon-120x120.png">
+    <link rel="apple-touch-icon" sizes="144x144" href="/apple-touch-icon-144x144.png">
+    <link rel="apple-touch-icon" sizes="152x152" href="/apple-touch-icon-152x152.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon-180x180.png">
+    <meta property="fb:app_id" content="1401488693436528">
+
+      <meta property="og:url" content="https://gist.github.com">
+      <meta property="og:site_name" content="GitHub">
+      <meta property="og:title" content="Build software better, together">
+      <meta property="og:description" content="GitHub is where people build software. More than 19 million people use GitHub to discover, fork, and contribute to over 51 million projects.">
+      <meta property="og:image" content="https://assets-cdn.github.com/images/modules/open_graph/github-logo.png">
+      <meta property="og:image:type" content="image/png">
+      <meta property="og:image:width" content="1200">
+      <meta property="og:image:height" content="1200">
+      <meta property="og:image" content="https://assets-cdn.github.com/images/modules/open_graph/github-mark.png">
+      <meta property="og:image:type" content="image/png">
+      <meta property="og:image:width" content="1200">
+      <meta property="og:image:height" content="620">
+      <meta property="og:image" content="https://assets-cdn.github.com/images/modules/open_graph/github-octocat.png">
+      <meta property="og:image:type" content="image/png">
+      <meta property="og:image:width" content="1200">
+      <meta property="og:image:height" content="620">
+      <meta property="twitter:site" content="github">
+      <meta property="twitter:site:id" content="13334762">
+      <meta property="twitter:creator" content="github">
+      <meta property="twitter:creator:id" content="13334762">
+      <meta property="twitter:card" content="summary_large_image">
+      <meta property="twitter:title" content="GitHub">
+      <meta property="twitter:description" content="GitHub is where people build software. More than 19 million people use GitHub to discover, fork, and contribute to over 51 million projects.">
+      <meta property="twitter:image:src" content="https://assets-cdn.github.com/images/modules/open_graph/github-logo.png">
+      <meta property="twitter:image:width" content="1200">
+      <meta property="twitter:image:height" content="1200">
+      <meta name="browser-stats-url" content="https://api.github.com/_private/browser/stats">
+    <meta name="browser-errors-url" content="https://api.github.com/_private/browser/errors">
+    <link rel="assets" href="https://assets-cdn.github.com/">
+    <link rel="web-socket" href="wss://live.github.com/_sockets/VjI6MTQ1MzY1NDE5OjFlOTg0ZTk1YWU5ZjliZjJkMTg0ODQ0YjRjODc1ZjhhOWE5YmNiZTgxNzgwOTZlMTRhNmUxZjZlMGI0OWE4NjE=--149bfb2abbe21c7a05b6d6ea39bf8050a9e60969">
+    <meta name="pjax-timeout" content="1000">
+    <link rel="sudo-modal" href="/sessions/sudo_modal">
+    <meta name="request-id" content="9243:7363:7A0CE4A:C5D3855:5894B1FC" data-pjax-transient>
+
+    <meta name="msapplication-TileImage" content="/windows-tile.png">
+    <meta name="msapplication-TileColor" content="#ffffff">
+    <meta name="selected-link" value="/Ghazi-Bouabene/093df6661ead6d5948cee83113e71e3c/revisions" data-pjax-transient>
+
+    <meta name="google-site-verification" content="KT5gs8h0wvaagLKAVWq8bbeNwnZZK1r1XQysX3xurLU">
+<meta name="google-site-verification" content="ZzhVyEFwb7w3e0-uOTltm8Jsck2F5StVihD0exw2fsA">
+    <meta name="google-analytics" content="UA-3769691-4">
+
+<meta content="collector.githubapp.com" name="octolytics-host" /><meta content="gist" name="octolytics-app-id" /><meta content="9243:7363:7A0CE4A:C5D3855:5894B1FC" name="octolytics-dimension-request_id" /><meta content="10944449" name="octolytics-actor-id" /><meta content="Ghazi-Bouabene" name="octolytics-actor-login" /><meta content="f6731a29133a1a6d56f374f771a4e5b3b0497aa3c7ae0fbb2ea97e953c987619" name="octolytics-actor-hash" />
+<meta content="/&lt;user-name&gt;/&lt;gist-id&gt;/revisions" data-pjax-transient="true" name="analytics-location" />
+
+
+
+  <meta class="js-ga-set" name="dimension1" content="Logged In">
+
+
+    <meta content="true" name="octolytics-dimension-public" /><meta content="44458028" name="octolytics-dimension-gist_id" /><meta content="093df6661ead6d5948cee83113e71e3c" name="octolytics-dimension-gist_name" /><meta content="false" name="octolytics-dimension-anonymous" /><meta content="10944449" name="octolytics-dimension-owner_id" /><meta content="Ghazi-Bouabene" name="octolytics-dimension-owner_login" /><meta content="false" name="octolytics-dimension-forked" />
+
+  <meta class="js-ga-set" name="dimension5" content="public">
+  <meta class="js-ga-set" name="dimension6" content="owned">
+
+
+
+        <meta name="hostname" content="gist.github.com">
+    <meta name="user-login" content="Ghazi-Bouabene">
+
+        <meta name="expected-hostname" content="gist.github.com">
+      <meta name="js-proxy-site-detection-payload" content="MDg3YzA3MTg3NWFjODZhOGVjYjdiYjVmYWE0YmU2NzRjMjA5YjUwMjBkNjdjYzk1ZmE0NmUyM2NhOGM4ZDg5ZXx7InJlbW90ZV9hZGRyZXNzIjoiMTMxLjE1Mi41NC4xODEiLCJyZXF1ZXN0X2lkIjoiOTI0Mzo3MzYzOjdBMENFNEE6QzVEMzg1NTo1ODk0QjFGQyIsInRpbWVzdGFtcCI6MTQ4NjEzOTkwMSwiaG9zdCI6ImdpdGh1Yi5jb20ifQ==">
+
+
+      <link rel="mask-icon" href="https://assets-cdn.github.com/pinned-octocat.svg" color="#000000">
+      <link rel="icon" type="image/x-icon" href="https://assets-cdn.github.com/favicon.ico">
+
+    <meta name="html-safe-nonce" content="2365145f58ddf6486760f777d588e67c565e33bc">
+
+    <meta http-equiv="x-pjax-version" content="713da4ea32c07c9118c0cefb2794afd2">
+    
+
+        <link href="/Ghazi-Bouabene.atom" rel="alternate" title="atom" type="application/atom+xml">
+  <meta name="diff-view" content="split" data-pjax-transient>
+  
+  <link crossorigin="anonymous" href="https://assets-cdn.github.com/assets/gist-ebcdf641f470705c7b3b05438f711dff9073ef4f5d46d27ae35921cbbd95b53c.css" media="all" rel="stylesheet" />
+
+
+  </head>
+
+
+  <body class="logged-in  env-production linux">
+
+
+
+  </div>
+  <div class="js-file-content">
+
+        <div class="data highlight blob-wrapper">
+          <table class="diff-table tab-size  file-diff-split" data-tab-size="8">
+              <colgroup>
+                <col width="44">
+                <col>
+                <col width="44">
+                <col>
+              </colgroup>
+            
+
+
+
+    <tr>
+    <td class="blob-num blob-num-empty empty-cell"></td>
+    <td class="blob-code blob-code-empty empty-cell"></td>
+
+    <td class="blob-num blob-num-addition js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R1"
+        data-line-number="1"></td>
+
+    <td class="code-review blob-code blob-code-addition">
+
+      <span class="blob-code-inner">+<span class="pl-k">package</span> <span class="pl-en">com.example</span></span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1L1"
+        data-line-number="1"></td>
+
+    <td class="code-review blob-code blob-code-context ">
+
+      <span class="blob-code-inner"> </span>
+
+    </td>
+
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R2"
+        data-line-number="2"></td>
+
+    <td class="code-review blob-code blob-code-context">
+
+      <span class="blob-code-inner"> </span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-empty empty-cell"></td>
+    <td class="blob-code blob-code-empty empty-cell"></td>
+
+    <td class="blob-num blob-num-addition js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R3"
+        data-line-number="3"></td>
+
+    <td class="code-review blob-code blob-code-addition">
+
+      <span class="blob-code-inner">+<span class="pl-k">import</span> <span class="pl-v">java.awt.</span><span class="pl-v">Color</span></span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-empty empty-cell"></td>
+    <td class="blob-code blob-code-empty empty-cell"></td>
+
+    <td class="blob-num blob-num-addition js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R4"
+        data-line-number="4"></td>
+
+    <td class="code-review blob-code blob-code-addition">
+
+      <span class="blob-code-inner">+</span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-empty empty-cell"></td>
+    <td class="blob-code blob-code-empty empty-cell"></td>
+
+    <td class="blob-num blob-num-addition js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R5"
+        data-line-number="5"></td>
+
+    <td class="code-review blob-code blob-code-addition">
+
+      <span class="blob-code-inner">+<span class="pl-k">import</span> <span class="pl-v">scalismo.io.</span>{<span class="pl-v">LandmarkIO</span>, <span class="pl-v">MeshIO</span>, <span class="pl-v">StatismoIO</span>}</span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-empty empty-cell"></td>
+    <td class="blob-code blob-code-empty empty-cell"></td>
+
+    <td class="blob-num blob-num-addition js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R6"
+        data-line-number="6"></td>
+
+    <td class="code-review blob-code blob-code-addition">
+
+      <span class="blob-code-inner">+<span class="pl-k">import</span> <span class="pl-v">java.io.</span><span class="pl-v">File</span></span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-empty empty-cell"></td>
+    <td class="blob-code blob-code-empty empty-cell"></td>
+
+    <td class="blob-num blob-num-addition js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R7"
+        data-line-number="7"></td>
+
+    <td class="code-review blob-code blob-code-addition">
+
+      <span class="blob-code-inner">+</span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-empty empty-cell"></td>
+    <td class="blob-code blob-code-empty empty-cell"></td>
+
+    <td class="blob-num blob-num-addition js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R8"
+        data-line-number="8"></td>
+
+    <td class="code-review blob-code blob-code-addition">
+
+      <span class="blob-code-inner">+<span class="pl-k">import</span> <span class="pl-v">breeze.linalg.</span>{<span class="pl-v">DenseMatrix</span>, <span class="pl-v">DenseVector</span>}</span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-empty empty-cell"></td>
+    <td class="blob-code blob-code-empty empty-cell"></td>
+
+    <td class="blob-num blob-num-addition js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R9"
+        data-line-number="9"></td>
+
+    <td class="code-review blob-code blob-code-addition">
+
+      <span class="blob-code-inner">+<span class="pl-k">import</span> <span class="pl-v">scalismo.common.</span><span class="pl-v">_</span></span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-empty empty-cell"></td>
+    <td class="blob-code blob-code-empty empty-cell"></td>
+
+    <td class="blob-num blob-num-addition js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R10"
+        data-line-number="10"></td>
+
+    <td class="code-review blob-code blob-code-addition">
+
+      <span class="blob-code-inner">+<span class="pl-k">import</span> <span class="pl-v">scalismo.geometry.</span><span class="pl-v">_</span></span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-empty empty-cell"></td>
+    <td class="blob-code blob-code-empty empty-cell"></td>
+
+    <td class="blob-num blob-num-addition js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R11"
+        data-line-number="11"></td>
+
+    <td class="code-review blob-code blob-code-addition">
+
+      <span class="blob-code-inner">+<span class="pl-k">import</span> <span class="pl-v">scalismo.kernels.</span>{<span class="pl-v">DiagonalKernel</span>, <span class="pl-v">GaussianKernel</span>, <span class="pl-v">MatrixValuedPDKernel</span>, <span class="pl-v">PDKernel</span>}</span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-empty empty-cell"></td>
+    <td class="blob-code blob-code-empty empty-cell"></td>
+
+    <td class="blob-num blob-num-addition js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R12"
+        data-line-number="12"></td>
+
+    <td class="code-review blob-code blob-code-addition">
+
+      <span class="blob-code-inner">+<span class="pl-k">import</span> <span class="pl-v">scalismo.numerics.</span><span class="pl-v">UniformMeshSampler3D</span></span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-empty empty-cell"></td>
+    <td class="blob-code blob-code-empty empty-cell"></td>
+
+    <td class="blob-num blob-num-addition js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R13"
+        data-line-number="13"></td>
+
+    <td class="code-review blob-code blob-code-addition">
+
+      <span class="blob-code-inner">+<span class="pl-k">import</span> <span class="pl-v">scalismo.statisticalmodel.</span><span class="pl-v">_</span></span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-empty empty-cell"></td>
+    <td class="blob-code blob-code-empty empty-cell"></td>
+
+    <td class="blob-num blob-num-addition js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R14"
+        data-line-number="14"></td>
+
+    <td class="code-review blob-code blob-code-addition">
+
+      <span class="blob-code-inner">+<span class="pl-k">import</span> <span class="pl-v">scalismo.ui.api.</span>{<span class="pl-v">LandmarkView</span>, <span class="pl-v">ScalismoUI</span>}</span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-empty empty-cell"></td>
+    <td class="blob-code blob-code-empty empty-cell"></td>
+
+    <td class="blob-num blob-num-addition js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R15"
+        data-line-number="15"></td>
+
+    <td class="code-review blob-code blob-code-addition">
+
+      <span class="blob-code-inner">+</span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-empty empty-cell"></td>
+    <td class="blob-code blob-code-empty empty-cell"></td>
+
+    <td class="blob-num blob-num-addition js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R16"
+        data-line-number="16"></td>
+
+    <td class="code-review blob-code blob-code-addition">
+
+      <span class="blob-code-inner">+<span class="pl-k">object</span> <span class="pl-en">ShapeCompletionTutorial</span> {</span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-empty empty-cell"></td>
+    <td class="blob-code blob-code-empty empty-cell"></td>
+
+    <td class="blob-num blob-num-addition js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R17"
+        data-line-number="17"></td>
+
+    <td class="code-review blob-code blob-code-addition">
+
+      <span class="blob-code-inner">+</span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-empty empty-cell"></td>
+    <td class="blob-code blob-code-empty empty-cell"></td>
+
+    <td class="blob-num blob-num-addition js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R18"
+        data-line-number="18"></td>
+
+    <td class="code-review blob-code blob-code-addition">
+
+      <span class="blob-code-inner">+  <span class="pl-k">def</span> <span class="pl-en">main</span>(<span class="pl-v">args</span>: <span class="pl-en">Array</span>[<span class="pl-k">String</span>]) {</span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-empty empty-cell"></td>
+    <td class="blob-code blob-code-empty empty-cell"></td>
+
+    <td class="blob-num blob-num-addition js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R19"
+        data-line-number="19"></td>
+
+    <td class="code-review blob-code blob-code-addition">
+
+      <span class="blob-code-inner">+</span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-empty empty-cell"></td>
+    <td class="blob-code blob-code-empty empty-cell"></td>
+
+    <td class="blob-num blob-num-addition js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R20"
+        data-line-number="20"></td>
+
+    <td class="code-review blob-code blob-code-addition">
+
+      <span class="blob-code-inner">+    	<span class="pl-c"><span class="pl-c">//</span> required to initialize native libraries (VTK, HDF5 ..)</span></span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-empty empty-cell"></td>
+    <td class="blob-code blob-code-empty empty-cell"></td>
+
+    <td class="blob-num blob-num-addition js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R21"
+        data-line-number="21"></td>
+
+    <td class="code-review blob-code blob-code-addition">
+
+      <span class="blob-code-inner">+    	scalismo.initialize()</span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-empty empty-cell"></td>
+    <td class="blob-code blob-code-empty empty-cell"></td>
+
+    <td class="blob-num blob-num-addition js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R22"
+        data-line-number="22"></td>
+
+    <td class="code-review blob-code blob-code-addition">
+
+      <span class="blob-code-inner">+    	<span class="pl-k">val</span> <span class="pl-en">ui</span> <span class="pl-k">=</span> <span class="pl-en">ScalismoUI</span>()</span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-empty empty-cell"></td>
+    <td class="blob-code blob-code-empty empty-cell"></td>
+
+    <td class="blob-num blob-num-addition js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R23"
+        data-line-number="23"></td>
+
+    <td class="code-review blob-code blob-code-addition">
+
+      <span class="blob-code-inner">+	  </span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1L2"
+        data-line-number="2"></td>
+
+    <td class="code-review blob-code blob-code-context ">
+
+      <span class="blob-code-inner"> 	<span class="pl-k">val</span> <span class="pl-en">noseless</span> <span class="pl-k">=</span> <span class="pl-en">MeshIO</span>.readMesh(<span class="pl-k">new</span> <span class="pl-en">File</span>(<span class="pl-s"><span class="pl-pds">&quot;</span>datasets/noseless.stl<span class="pl-pds">&quot;</span></span>)).get</span>
+
+    </td>
+
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R24"
+        data-line-number="24"></td>
+
+    <td class="code-review blob-code blob-code-context">
+
+      <span class="blob-code-inner"> 	<span class="pl-k">val</span> <span class="pl-en">noseless</span> <span class="pl-k">=</span> <span class="pl-en">MeshIO</span>.readMesh(<span class="pl-k">new</span> <span class="pl-en">File</span>(<span class="pl-s"><span class="pl-pds">&quot;</span>datasets/noseless.stl<span class="pl-pds">&quot;</span></span>)).get</span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1L3"
+        data-line-number="3"></td>
+
+    <td class="code-review blob-code blob-code-context ">
+
+      <span class="blob-code-inner"> </span>
+
+    </td>
+
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R25"
+        data-line-number="25"></td>
+
+    <td class="code-review blob-code blob-code-context">
+
+      <span class="blob-code-inner"> </span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-deletion js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1L4"
+        data-line-number="4"></td>
+
+    <td class="code-review blob-code blob-code-deletion ">
+
+      <span class="blob-code-inner">-	show(noseless,<span class="pl-s"><span class="pl-pds">&quot;</span>noseless<span class="pl-pds">&quot;</span></span>)</span>
+
+    </td>
+
+    <td class="blob-num blob-num-addition js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R26"
+        data-line-number="26"></td>
+
+    <td class="code-review blob-code blob-code-addition">
+
+      <span class="blob-code-inner">+	<span class="pl-k">val</span> <span class="pl-en">targetGroup</span> <span class="pl-k">=</span> ui.createGroup(<span class="pl-s"><span class="pl-pds">&quot;</span>noseless<span class="pl-pds">&quot;</span></span>)</span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-empty empty-cell"></td>
+    <td class="blob-code blob-code-empty empty-cell"></td>
+
+    <td class="blob-num blob-num-addition js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R27"
+        data-line-number="27"></td>
+
+    <td class="code-review blob-code blob-code-addition">
+
+      <span class="blob-code-inner">+    	<span class="pl-k">val</span> <span class="pl-en">targetView</span> <span class="pl-k">=</span> ui.show(targetGroup, noseless, <span class="pl-s"><span class="pl-pds">&quot;</span>noseless<span class="pl-pds">&quot;</span></span>)</span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-empty empty-cell"></td>
+    <td class="blob-code blob-code-empty empty-cell"></td>
+
+    <td class="blob-num blob-num-addition js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R28"
+        data-line-number="28"></td>
+
+    <td class="code-review blob-code blob-code-addition">
+
+      <span class="blob-code-inner">+    	targetView.color <span class="pl-k">=</span> <span class="pl-en">Color</span>.<span class="pl-en">PINK</span></span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1L5"
+        data-line-number="5"></td>
+
+    <td class="code-review blob-code blob-code-context ">
+
+      <span class="blob-code-inner"> </span>
+
+    </td>
+
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R29"
+        data-line-number="29"></td>
+
+    <td class="code-review blob-code blob-code-context">
+
+      <span class="blob-code-inner"> </span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1L6"
+        data-line-number="6"></td>
+
+    <td class="code-review blob-code blob-code-context ">
+
+      <span class="blob-code-inner"> 	<span class="pl-k">val</span> <span class="pl-en">littleModel</span> <span class="pl-k">=</span> <span class="pl-en">StatismoIO</span>.readStatismoMeshModel(<span class="pl-k">new</span> <span class="pl-en">File</span>(<span class="pl-s"><span class="pl-pds">&quot;</span>datasets/model.h5<span class="pl-pds">&quot;</span></span>)).get</span>
+
+    </td>
+
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R30"
+        data-line-number="30"></td>
+
+    <td class="code-review blob-code blob-code-context">
+
+      <span class="blob-code-inner"> 	<span class="pl-k">val</span> <span class="pl-en">littleModel</span> <span class="pl-k">=</span> <span class="pl-en">StatismoIO</span>.readStatismoMeshModel(<span class="pl-k">new</span> <span class="pl-en">File</span>(<span class="pl-s"><span class="pl-pds">&quot;</span>datasets/model.h5<span class="pl-pds">&quot;</span></span>)).get</span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1L7"
+        data-line-number="7"></td>
+
+    <td class="code-review blob-code blob-code-context ">
+
+      <span class="blob-code-inner"> </span>
+
+    </td>
+
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R31"
+        data-line-number="31"></td>
+
+    <td class="code-review blob-code blob-code-context">
+
+      <span class="blob-code-inner"> </span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-deletion js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1L8"
+        data-line-number="8"></td>
+
+    <td class="code-review blob-code blob-code-deletion ">
+
+      <span class="blob-code-inner">-	show(littleModel, <span class="pl-s"><span class="pl-pds">&quot;</span>littleModel<span class="pl-pds">&quot;</span></span>)</span>
+
+    </td>
+
+    <td class="blob-num blob-num-addition js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R32"
+        data-line-number="32"></td>
+
+    <td class="code-review blob-code blob-code-addition">
+
+      <span class="blob-code-inner">+	<span class="pl-k">val</span> <span class="pl-en">littleModelGroup</span> <span class="pl-k">=</span> ui.createGroup(<span class="pl-s"><span class="pl-pds">&quot;</span>littleModel group<span class="pl-pds">&quot;</span></span>)</span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-empty empty-cell"></td>
+    <td class="blob-code blob-code-empty empty-cell"></td>
+
+    <td class="blob-num blob-num-addition js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R33"
+        data-line-number="33"></td>
+
+    <td class="code-review blob-code blob-code-addition">
+
+      <span class="blob-code-inner">+   	<span class="pl-k">val</span> <span class="pl-en">littleModelView</span> <span class="pl-k">=</span> ui.show(littleModelGroup, littleModel, <span class="pl-s"><span class="pl-pds">&quot;</span>littleModel<span class="pl-pds">&quot;</span></span>)</span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-empty empty-cell"></td>
+    <td class="blob-code blob-code-empty empty-cell"></td>
+
+    <td class="blob-num blob-num-addition js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R34"
+        data-line-number="34"></td>
+
+    <td class="code-review blob-code blob-code-addition">
+
+      <span class="blob-code-inner">+    	littleModelView.meshView.color <span class="pl-k">=</span> <span class="pl-en">Color</span>.<span class="pl-en">ORANGE</span></span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1L9"
+        data-line-number="9"></td>
+
+    <td class="code-review blob-code blob-code-context ">
+
+      <span class="blob-code-inner"> </span>
+
+    </td>
+
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R35"
+        data-line-number="35"></td>
+
+    <td class="code-review blob-code blob-code-context">
+
+      <span class="blob-code-inner"> </span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1L10"
+        data-line-number="10"></td>
+
+    <td class="code-review blob-code blob-code-context ">
+
+      <span class="blob-code-inner"> 	<span class="pl-k">val</span> <span class="pl-en">zeroMean</span> <span class="pl-k">=</span> <span class="pl-en">VectorField</span>(<span class="pl-en">RealSpace</span>[_3D], (pt<span class="pl-k">:</span><span class="pl-en">Point</span>[_3D]) <span class="pl-k">=&gt;</span> <span class="pl-en">Vector</span>(<span class="pl-c1">0</span>,<span class="pl-c1">0</span>,<span class="pl-c1">0</span>))</span>
+
+    </td>
+
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R36"
+        data-line-number="36"></td>
+
+    <td class="code-review blob-code blob-code-context">
+
+      <span class="blob-code-inner"> 	<span class="pl-k">val</span> <span class="pl-en">zeroMean</span> <span class="pl-k">=</span> <span class="pl-en">VectorField</span>(<span class="pl-en">RealSpace</span>[_3D], (pt<span class="pl-k">:</span><span class="pl-en">Point</span>[_3D]) <span class="pl-k">=&gt;</span> <span class="pl-en">Vector</span>(<span class="pl-c1">0</span>,<span class="pl-c1">0</span>,<span class="pl-c1">0</span>))</span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1L11"
+        data-line-number="11"></td>
+
+    <td class="code-review blob-code blob-code-context ">
+
+      <span class="blob-code-inner"> 	<span class="pl-k">val</span> <span class="pl-en">scalarValuedKernel</span> <span class="pl-k">=</span> <span class="pl-en">GaussianKernel</span>[_3D](<span class="pl-c1">30</span>) <span class="pl-k">*</span> <span class="pl-c1">10</span> </span>
+
+    </td>
+
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R37"
+        data-line-number="37"></td>
+
+    <td class="code-review blob-code blob-code-context">
+
+      <span class="blob-code-inner"> 	<span class="pl-k">val</span> <span class="pl-en">scalarValuedKernel</span> <span class="pl-k">=</span> <span class="pl-en">GaussianKernel</span>[_3D](<span class="pl-c1">30</span>) <span class="pl-k">*</span> <span class="pl-c1">10</span> </span>
+
+    </td>
+</tr>
+
+
+      <tr data-position="40">
+    <td id="diff-052accc69610e0515fc6a3107270d1b1L14" class="blob-num blob-num-hunk" data-line-number="..."></td>
+    <td class="blob-code blob-code-inner blob-code-hunk" colspan="3">@@ -15,9 +41,9 @@</td>
+  </tr>
+
+
+    <tr>
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1L15"
+        data-line-number="15"></td>
+
+    <td class="code-review blob-code blob-code-context ">
+
+      <span class="blob-code-inner"> 	  <span class="pl-k">override</span> <span class="pl-k">def</span> <span class="pl-en">k</span>(<span class="pl-v">x</span>: <span class="pl-en">Point</span>[_3D], <span class="pl-v">y</span>: <span class="pl-en">Point</span>[_3D]) <span class="pl-k">=</span> ker(<span class="pl-en">Point</span>(x(<span class="pl-c1">0</span>) <span class="pl-k">*</span> <span class="pl-k">-</span><span class="pl-c1">1f</span> ,x(<span class="pl-c1">1</span>), x(<span class="pl-c1">2</span>)), y)</span>
+
+    </td>
+
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R41"
+        data-line-number="41"></td>
+
+    <td class="code-review blob-code blob-code-context">
+
+      <span class="blob-code-inner"> 	  <span class="pl-k">override</span> <span class="pl-k">def</span> <span class="pl-en">k</span>(<span class="pl-v">x</span>: <span class="pl-en">Point</span>[_3D], <span class="pl-v">y</span>: <span class="pl-en">Point</span>[_3D]) <span class="pl-k">=</span> ker(<span class="pl-en">Point</span>(x(<span class="pl-c1">0</span>) <span class="pl-k">*</span> <span class="pl-k">-</span><span class="pl-c1">1f</span> ,x(<span class="pl-c1">1</span>), x(<span class="pl-c1">2</span>)), y)</span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1L16"
+        data-line-number="16"></td>
+
+    <td class="code-review blob-code blob-code-context ">
+
+      <span class="blob-code-inner"> 	}</span>
+
+    </td>
+
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R42"
+        data-line-number="42"></td>
+
+    <td class="code-review blob-code blob-code-context">
+
+      <span class="blob-code-inner"> 	}</span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1L17"
+        data-line-number="17"></td>
+
+    <td class="code-review blob-code blob-code-context ">
+
+      <span class="blob-code-inner"> </span>
+
+    </td>
+
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R43"
+        data-line-number="43"></td>
+
+    <td class="code-review blob-code blob-code-context">
+
+      <span class="blob-code-inner"> </span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-deletion js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1L18"
+        data-line-number="18"></td>
+
+    <td class="code-review blob-code blob-code-deletion ">
+
+      <span class="blob-code-inner">-	<span class="pl-k">def</span> <span class="pl-en">SymmetrizeKernel</span>(<span class="pl-v">ker</span> : <span class="pl-en">PDKernel</span>[_3D]) <span class="pl-k">:</span> <span class="pl-en">MatrixValuedPDKernel</span>[_3D<span class="x x-first x-last">,_3D</span>] <span class="pl-k">=</span> {</span>
+
+    </td>
+
+    <td class="blob-num blob-num-addition js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R44"
+        data-line-number="44"></td>
+
+    <td class="code-review blob-code blob-code-addition">
+
+      <span class="blob-code-inner">+	<span class="pl-k">def</span> <span class="pl-en">SymmetrizeKernel</span>(<span class="pl-v">ker</span> : <span class="pl-en">PDKernel</span>[_3D]) <span class="pl-k">:</span> <span class="pl-en">MatrixValuedPDKernel</span>[_3D] <span class="pl-k">=</span> {</span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1L19"
+        data-line-number="19"></td>
+
+    <td class="code-review blob-code blob-code-context ">
+
+      <span class="blob-code-inner"> 	   <span class="pl-k">val</span> <span class="pl-en">xmirrored</span> <span class="pl-k">=</span> <span class="pl-en">XmirroredKernel</span>(ker)</span>
+
+    </td>
+
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R45"
+        data-line-number="45"></td>
+
+    <td class="code-review blob-code blob-code-context">
+
+      <span class="blob-code-inner"> 	   <span class="pl-k">val</span> <span class="pl-en">xmirrored</span> <span class="pl-k">=</span> <span class="pl-en">XmirroredKernel</span>(ker)</span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-deletion js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1L20"
+        data-line-number="20"></td>
+
+    <td class="code-review blob-code blob-code-deletion ">
+
+      <span class="blob-code-inner">-	   <span class="pl-k">val</span> <span class="pl-en">k1</span> <span class="pl-k">=</span> <span class="pl-en">DiagonalKernel</span>(ker) </span>
+
+    </td>
+
+    <td class="blob-num blob-num-addition js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R46"
+        data-line-number="46"></td>
+
+    <td class="code-review blob-code blob-code-addition">
+
+      <span class="blob-code-inner">+	   <span class="pl-k">val</span> <span class="pl-en">k1</span> <span class="pl-k">=</span> <span class="pl-en">DiagonalKernel</span>(ker<span class="x x-first">, </span><span class="pl-c1 x x-last">3</span>) </span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1L21"
+        data-line-number="21"></td>
+
+    <td class="code-review blob-code blob-code-context ">
+
+      <span class="blob-code-inner"> 	   <span class="pl-k">val</span> <span class="pl-en">k2</span> <span class="pl-k">=</span> <span class="pl-en">DiagonalKernel</span>(xmirrored <span class="pl-k">*</span> <span class="pl-k">-</span><span class="pl-c1">1f</span>, xmirrored, xmirrored)  </span>
+
+    </td>
+
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R47"
+        data-line-number="47"></td>
+
+    <td class="code-review blob-code blob-code-context">
+
+      <span class="blob-code-inner"> 	   <span class="pl-k">val</span> <span class="pl-en">k2</span> <span class="pl-k">=</span> <span class="pl-en">DiagonalKernel</span>(xmirrored <span class="pl-k">*</span> <span class="pl-k">-</span><span class="pl-c1">1f</span>, xmirrored, xmirrored)  </span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1L22"
+        data-line-number="22"></td>
+
+    <td class="code-review blob-code blob-code-context ">
+
+      <span class="blob-code-inner"> 	   k1 <span class="pl-k">+</span> k2</span>
+
+    </td>
+
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R48"
+        data-line-number="48"></td>
+
+    <td class="code-review blob-code blob-code-context">
+
+      <span class="blob-code-inner"> 	   k1 <span class="pl-k">+</span> k2</span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1L23"
+        data-line-number="23"></td>
+
+    <td class="code-review blob-code blob-code-context ">
+
+      <span class="blob-code-inner"> 	}</span>
+
+    </td>
+
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R49"
+        data-line-number="49"></td>
+
+    <td class="code-review blob-code blob-code-context">
+
+      <span class="blob-code-inner"> 	}</span>
+
+    </td>
+</tr>
+
+
+      <tr data-position="52">
+    <td id="diff-052accc69610e0515fc6a3107270d1b1L25" class="blob-num blob-num-hunk" data-line-number="..."></td>
+    <td class="blob-code blob-code-inner blob-code-hunk" colspan="3">@@ -26,54 +52,64 @@</td>
+  </tr>
+
+
+    <tr>
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1L26"
+        data-line-number="26"></td>
+
+    <td class="code-review blob-code blob-code-context ">
+
+      <span class="blob-code-inner"> </span>
+
+    </td>
+
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R52"
+        data-line-number="52"></td>
+
+    <td class="code-review blob-code blob-code-context">
+
+      <span class="blob-code-inner"> </span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1L27"
+        data-line-number="27"></td>
+
+    <td class="code-review blob-code blob-code-context ">
+
+      <span class="blob-code-inner"> 	<span class="pl-k">val</span> <span class="pl-en">gp</span> <span class="pl-k">=</span> <span class="pl-en">GaussianProcess</span>(zeroMean, sim)</span>
+
+    </td>
+
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R53"
+        data-line-number="53"></td>
+
+    <td class="code-review blob-code blob-code-context">
+
+      <span class="blob-code-inner"> 	<span class="pl-k">val</span> <span class="pl-en">gp</span> <span class="pl-k">=</span> <span class="pl-en">GaussianProcess</span>(zeroMean, sim)</span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1L28"
+        data-line-number="28"></td>
+
+    <td class="code-review blob-code blob-code-context ">
+
+      <span class="blob-code-inner"> </span>
+
+    </td>
+
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R54"
+        data-line-number="54"></td>
+
+    <td class="code-review blob-code blob-code-context">
+
+      <span class="blob-code-inner"> </span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-deletion js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1L29"
+        data-line-number="29"></td>
+
+    <td class="code-review blob-code blob-code-deletion ">
+
+      <span class="blob-code-inner">-	<span class="pl-k">val</span> <span class="pl-en">model</span> <span class="pl-k">=</span> <span class="pl-en">StatisticalMeshModel</span>.augmentModel(littleModel, gp, <span class="pl-c1">50</span>)</span>
+
+    </td>
+
+    <td class="blob-num blob-num-addition js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R55"
+        data-line-number="55"></td>
+
+    <td class="code-review blob-code blob-code-addition">
+
+      <span class="blob-code-inner">+	<span class="pl-k">val</span> <span class="pl-en">sampler</span> <span class="pl-k">=</span> <span class="pl-en">UniformMeshSampler3D</span>(littleModel.referenceMesh, <span class="pl-c1">500</span>)</span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-empty empty-cell"></td>
+    <td class="blob-code blob-code-empty empty-cell"></td>
+
+    <td class="blob-num blob-num-addition js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R56"
+        data-line-number="56"></td>
+
+    <td class="code-review blob-code blob-code-addition">
+
+      <span class="blob-code-inner">+    	<span class="pl-k">val</span> <span class="pl-en">lowRankGP</span> <span class="pl-k">=</span> <span class="pl-en">LowRankGaussianProcess</span>.approximateGP(gp, sampler, <span class="pl-c1">50</span>)</span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-empty empty-cell"></td>
+    <td class="blob-code blob-code-empty empty-cell"></td>
+
+    <td class="blob-num blob-num-addition js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R57"
+        data-line-number="57"></td>
+
+    <td class="code-review blob-code blob-code-addition">
+
+      <span class="blob-code-inner">+    	<span class="pl-k">val</span> <span class="pl-en">model</span> <span class="pl-k">=</span> <span class="pl-en">StatisticalMeshModel</span>.augmentModel(littleModel, lowRankGP)</span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1L30"
+        data-line-number="30"></td>
+
+    <td class="code-review blob-code blob-code-context ">
+
+      <span class="blob-code-inner"> 	</span>
+
+    </td>
+
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R58"
+        data-line-number="58"></td>
+
+    <td class="code-review blob-code blob-code-context">
+
+      <span class="blob-code-inner"> 	</span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-deletion js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1L31"
+        data-line-number="31"></td>
+
+    <td class="code-review blob-code blob-code-deletion ">
+
+      <span class="blob-code-inner">-  	show(model, <span class="pl-s"><span class="pl-pds">&quot;</span>model<span class="pl-pds">&quot;</span></span>)</span>
+
+    </td>
+
+    <td class="blob-num blob-num-addition js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R59"
+        data-line-number="59"></td>
+
+    <td class="code-review blob-code blob-code-addition">
+
+      <span class="blob-code-inner">+  	<span class="pl-k">val</span> <span class="pl-en">modelGroup</span> <span class="pl-k">=</span> ui.createGroup(<span class="pl-s"><span class="pl-pds">&quot;</span>model group<span class="pl-pds">&quot;</span></span>)</span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-empty empty-cell"></td>
+    <td class="blob-code blob-code-empty empty-cell"></td>
+
+    <td class="blob-num blob-num-addition js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R60"
+        data-line-number="60"></td>
+
+    <td class="code-review blob-code blob-code-addition">
+
+      <span class="blob-code-inner">+    	ui.show(modelGroup, model, <span class="pl-s"><span class="pl-pds">&quot;</span>model<span class="pl-pds">&quot;</span></span>)</span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1L32"
+        data-line-number="32"></td>
+
+    <td class="code-review blob-code blob-code-context ">
+
+      <span class="blob-code-inner"> </span>
+
+    </td>
+
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R61"
+        data-line-number="61"></td>
+
+    <td class="code-review blob-code blob-code-context">
+
+      <span class="blob-code-inner"> </span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-deletion js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1L33"
+        data-line-number="33"></td>
+
+    <td class="code-review blob-code blob-code-deletion ">
+
+      <span class="blob-code-inner">-	remove(<span class="pl-s"><span class="pl-pds x x-first">"</span><span class="x">littleModel</span><span class="pl-pds x x-last">"</span></span>)</span>
+
+    </td>
+
+    <td class="blob-num blob-num-addition js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R62"
+        data-line-number="62"></td>
+
+    <td class="code-review blob-code blob-code-addition">
+
+      <span class="blob-code-inner">+	<span class="x x-first x-last">littleModelGroup.</span>remove()</span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1L34"
+        data-line-number="34"></td>
+
+    <td class="code-review blob-code blob-code-context ">
+
+      <span class="blob-code-inner"> </span>
+
+    </td>
+
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R63"
+        data-line-number="63"></td>
+
+    <td class="code-review blob-code blob-code-context">
+
+      <span class="blob-code-inner"> </span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1L35"
+        data-line-number="35"></td>
+
+    <td class="code-review blob-code blob-code-context ">
+
+      <span class="blob-code-inner"> 	<span class="pl-k">val</span> <span class="pl-en">lms</span> <span class="pl-k">=</span> <span class="pl-en">LandmarkIO</span>.readLandmarksJson[_3D](<span class="pl-k">new</span> <span class="pl-en">File</span>(<span class="pl-s"><span class="pl-pds">&quot;</span>datasets/noseFittingLandmarks.json<span class="pl-pds">&quot;</span></span>)).get</span>
+
+    </td>
+
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R64"
+        data-line-number="64"></td>
+
+    <td class="code-review blob-code blob-code-context">
+
+      <span class="blob-code-inner"> 	<span class="pl-k">val</span> <span class="pl-en">lms</span> <span class="pl-k">=</span> <span class="pl-en">LandmarkIO</span>.readLandmarksJson[_3D](<span class="pl-k">new</span> <span class="pl-en">File</span>(<span class="pl-s"><span class="pl-pds">&quot;</span>datasets/noseFittingLandmarks.json<span class="pl-pds">&quot;</span></span>)).get</span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1L36"
+        data-line-number="36"></td>
+
+    <td class="code-review blob-code blob-code-context ">
+
+      <span class="blob-code-inner"> </span>
+
+    </td>
+
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R65"
+        data-line-number="65"></td>
+
+    <td class="code-review blob-code blob-code-context">
+
+      <span class="blob-code-inner"> </span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-deletion js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1L37"
+        data-line-number="37"></td>
+
+    <td class="code-review blob-code blob-code-deletion ">
+
+      <span class="blob-code-inner">-	<span class="x x-first x-last">addLandmarksTo(</span>lms, <span class="pl-s"><span class="pl-pds">"</span>noseless<span class="pl-pds">"</span></span>)</span>
+
+    </td>
+
+    <td class="blob-num blob-num-addition js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R66"
+        data-line-number="66"></td>
+
+    <td class="code-review blob-code blob-code-addition">
+
+      <span class="blob-code-inner">+	<span class="x x-first x-last">ui.show(targetGroup, </span>lms, <span class="pl-s"><span class="pl-pds">"</span>noseless<span class="pl-pds">"</span></span>)</span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1L38"
+        data-line-number="38"></td>
+
+    <td class="code-review blob-code blob-code-context ">
+
+      <span class="blob-code-inner"> </span>
+
+    </td>
+
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R67"
+        data-line-number="67"></td>
+
+    <td class="code-review blob-code blob-code-context">
+
+      <span class="blob-code-inner"> </span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1L39"
+        data-line-number="39"></td>
+
+    <td class="code-review blob-code blob-code-context ">
+
+      <span class="blob-code-inner"> 	<span class="pl-c"><span class="pl-c">//</span> execute this only if you were unable to click the landmarks</span></span>
+
+    </td>
+
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R68"
+        data-line-number="68"></td>
+
+    <td class="code-review blob-code blob-code-context">
+
+      <span class="blob-code-inner"> 	<span class="pl-c"><span class="pl-c">//</span> execute this only if you were unable to click the landmarks</span></span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1L40"
+        data-line-number="40"></td>
+
+    <td class="code-review blob-code blob-code-context ">
+
+      <span class="blob-code-inner"> 	<span class="pl-k">val</span> <span class="pl-en">lm</span> <span class="pl-k">=</span> <span class="pl-en">LandmarkIO</span>.readLandmarksJson[_3D](<span class="pl-k">new</span> <span class="pl-en">File</span>(<span class="pl-s"><span class="pl-pds">&quot;</span>datasets/noseFittingModelLms.json<span class="pl-pds">&quot;</span></span>)).get</span>
+
+    </td>
+
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R69"
+        data-line-number="69"></td>
+
+    <td class="code-review blob-code blob-code-context">
+
+      <span class="blob-code-inner"> 	<span class="pl-k">val</span> <span class="pl-en">lm</span> <span class="pl-k">=</span> <span class="pl-en">LandmarkIO</span>.readLandmarksJson[_3D](<span class="pl-k">new</span> <span class="pl-en">File</span>(<span class="pl-s"><span class="pl-pds">&quot;</span>datasets/noseFittingModelLms.json<span class="pl-pds">&quot;</span></span>)).get</span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1L41"
+        data-line-number="41"></td>
+
+    <td class="code-review blob-code blob-code-context ">
+
+      <span class="blob-code-inner"> </span>
+
+    </td>
+
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R70"
+        data-line-number="70"></td>
+
+    <td class="code-review blob-code blob-code-context">
+
+      <span class="blob-code-inner"> </span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-deletion js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1L42"
+        data-line-number="42"></td>
+
+    <td class="code-review blob-code blob-code-deletion ">
+
+      <span class="blob-code-inner">-	<span class="x x-first x-last">addLandmarksTo(</span>lm,<span class="pl-s"><span class="pl-pds">"</span>model<span class="pl-pds">"</span></span>)</span>
+
+    </td>
+
+    <td class="blob-num blob-num-addition js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R71"
+        data-line-number="71"></td>
+
+    <td class="code-review blob-code blob-code-addition">
+
+      <span class="blob-code-inner">+	<span class="x x-first x-last">ui.show(modelGroup, </span>lm,<span class="x x-first x-last"> </span><span class="pl-s"><span class="pl-pds">"</span>model<span class="pl-pds">"</span></span>)</span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1L43"
+        data-line-number="43"></td>
+
+    <td class="code-review blob-code blob-code-context ">
+
+      <span class="blob-code-inner"> </span>
+
+    </td>
+
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R72"
+        data-line-number="72"></td>
+
+    <td class="code-review blob-code blob-code-context">
+
+      <span class="blob-code-inner"> </span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-deletion js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1L44"
+        data-line-number="44"></td>
+
+    <td class="code-review blob-code blob-code-deletion ">
+
+      <span class="blob-code-inner">-	<span class="pl-k">val</span> <span class="pl-en">modelPts</span> <span class="pl-k">:</span> <span class="pl-en">Seq</span>[<span class="pl-en">Point</span>[_3D]] <span class="pl-k">=</span> getLandmarksOf(<span class="pl-s"><span class="pl-pds">&quot;</span>model<span class="pl-pds">&quot;</span></span>).get.map{lm <span class="pl-k">=&gt;</span> lm.point}</span>
+
+    </td>
+
+    <td class="blob-num blob-num-addition js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R73"
+        data-line-number="73"></td>
+
+    <td class="code-review blob-code blob-code-addition">
+
+      <span class="blob-code-inner">+	<span class="pl-k">val</span> <span class="pl-en">modelLandmarkViews</span> <span class="pl-k">=</span> ui.filter(modelGroup, (<span class="pl-v">lv</span>: <span class="pl-en">LandmarkView</span>) <span class="pl-k">=&gt;</span> <span class="pl-c1">true</span>)</span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-empty empty-cell"></td>
+    <td class="blob-code blob-code-empty empty-cell"></td>
+
+    <td class="blob-num blob-num-addition js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R74"
+        data-line-number="74"></td>
+
+    <td class="code-review blob-code blob-code-addition">
+
+      <span class="blob-code-inner">+    	<span class="pl-k">val</span> <span class="pl-en">modelPts</span><span class="pl-k">:</span> <span class="pl-en">Seq</span>[<span class="pl-en">Point</span>[_3D]] <span class="pl-k">=</span> modelLandmarkViews.map(lv <span class="pl-k">=&gt;</span> lv.landmark.point)</span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1L45"
+        data-line-number="45"></td>
+
+    <td class="code-review blob-code blob-code-context ">
+
+      <span class="blob-code-inner"> </span>
+
+    </td>
+
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R75"
+        data-line-number="75"></td>
+
+    <td class="code-review blob-code blob-code-context">
+
+      <span class="blob-code-inner"> </span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-deletion js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1L46"
+        data-line-number="46"></td>
+
+    <td class="code-review blob-code blob-code-deletion ">
+
+      <span class="blob-code-inner">-	<span class="pl-k">val</span> <span class="pl-en">noselessPts</span> <span class="pl-k">=</span> <span class="x x-first">getLandmarksOf(</span><span class="pl-s"><span class="pl-pds x">"</span><span class="x">noseless</span><span class="pl-pds x">"</span></span><span class="x x-last">).get.</span>map<span class="x x-first x-last">{lm</span> <span class="pl-k">=&gt;</span> <span class="x x-first x-last">lm.</span>point<span class="x x-first x-last">}</span></span>
+
+    </td>
+
+    <td class="blob-num blob-num-addition js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R76"
+        data-line-number="76"></td>
+
+    <td class="code-review blob-code blob-code-addition">
+
+      <span class="blob-code-inner">+	<span class="pl-k">val</span> <span class="pl-en">noselessPts</span> <span class="pl-k">=</span> <span class="x x-first">ui.filter(targetGroup, (</span><span class="pl-v x">lv</span><span class="x">: </span><span class="pl-en x">LandmarkView</span><span class="x">) </span><span class="pl-k x">=&gt;</span><span class="x"> </span><span class="pl-c1 x">true</span><span class="x x-last">).</span>map<span class="x x-first x-last">(lv</span> <span class="pl-k">=&gt;</span> <span class="x x-first x-last">lv.landmark.</span>point<span class="x x-first x-last">)</span></span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1L47"
+        data-line-number="47"></td>
+
+    <td class="code-review blob-code blob-code-context ">
+
+      <span class="blob-code-inner"> </span>
+
+    </td>
+
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R77"
+        data-line-number="77"></td>
+
+    <td class="code-review blob-code blob-code-context">
+
+      <span class="blob-code-inner"> </span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-deletion js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1L48"
+        data-line-number="48"></td>
+
+    <td class="code-review blob-code blob-code-deletion ">
+
+      <span class="blob-code-inner">-	<span class="pl-k">val</span> <span class="pl-en">littleNoise</span> <span class="pl-k">=</span> <span class="pl-en x x-first">NDimensionalNormalDistribution</span><span class="x">(</span><span class="pl-en x">Vector</span><span class="x">(</span><span class="pl-c1 x">0</span><span class="x">,</span><span class="pl-c1 x">0</span><span class="x">,</span><span class="pl-c1 x x-last">0</span>), <span class="pl-en x x-first x-last">SquareMatrix</span>((<span class="pl-c1">0.<span class="x x-first">5f</span></span><span class="x">,</span><span class="pl-c1 x">0</span><span class="x">,</span><span class="pl-c1 x x-last">0</span>), (<span class="pl-c1">0</span><span class="x x-first">,</span><span class="pl-c1 x">0.5f</span><span class="x">,</span><span class="pl-c1 x x-last">0</span>), (<span class="pl-c1">0</span><span class="x x-first">,</span><span class="pl-c1 x">0</span><span class="x">,</span><span class="pl-c1 x x-last">0.5f</span>)))</span>
+
+    </td>
+
+    <td class="blob-num blob-num-addition js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R78"
+        data-line-number="78"></td>
+
+    <td class="code-review blob-code blob-code-addition">
+
+      <span class="blob-code-inner">+	<span class="pl-k">val</span> <span class="pl-en">littleNoise</span> <span class="pl-k">=</span> <span class="pl-en x x-first">MultivariateNormalDistribution</span><span class="x">(</span><span class="pl-en x">DenseVector</span><span class="x">(</span><span class="pl-c1 x">0.0</span><span class="x">, </span><span class="pl-c1 x">0.0</span><span class="x">, </span><span class="pl-c1 x x-last">0.0</span>), <span class="pl-en x x-first x-last">DenseMatrix</span>((<span class="pl-c1">0.<span class="x x-first">5</span></span><span class="x">, </span><span class="pl-c1 x">0.0</span><span class="x">, </span><span class="pl-c1 x x-last">0.0</span>), (<span class="pl-c1">0<span class="x x-first">.0</span></span><span class="x">, </span><span class="pl-c1 x">0.5</span><span class="x">, </span><span class="pl-c1 x x-last">0.0</span>), (<span class="pl-c1">0<span class="x x-first">.0</span></span><span class="x">, </span><span class="pl-c1 x">0.0</span><span class="x">, </span><span class="pl-c1 x x-last">0.5</span>)))</span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1L49"
+        data-line-number="49"></td>
+
+    <td class="code-review blob-code blob-code-context ">
+
+      <span class="blob-code-inner"> </span>
+
+    </td>
+
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R79"
+        data-line-number="79"></td>
+
+    <td class="code-review blob-code blob-code-context">
+
+      <span class="blob-code-inner"> </span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1L50"
+        data-line-number="50"></td>
+
+    <td class="code-review blob-code blob-code-context ">
+
+      <span class="blob-code-inner"> 	<span class="pl-k">val</span> <span class="pl-en">trainingData</span> <span class="pl-k">=</span> (modelPts zip noselessPts).map{ <span class="pl-k">case</span> (mPt, nPt) <span class="pl-k">=&gt;</span> </span>
+
+    </td>
+
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R80"
+        data-line-number="80"></td>
+
+    <td class="code-review blob-code blob-code-context">
+
+      <span class="blob-code-inner"> 	<span class="pl-k">val</span> <span class="pl-en">trainingData</span> <span class="pl-k">=</span> (modelPts zip noselessPts).map{ <span class="pl-k">case</span> (mPt, nPt) <span class="pl-k">=&gt;</span> </span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-deletion js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1L51"
+        data-line-number="51"></td>
+
+    <td class="code-review blob-code blob-code-deletion ">
+
+      <span class="blob-code-inner">-	  (model.mean.findClosestPoint(mPt).id, nPt, littleNoise)</span>
+
+    </td>
+
+    <td class="blob-num blob-num-addition js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R81"
+        data-line-number="81"></td>
+
+    <td class="code-review blob-code blob-code-addition">
+
+      <span class="blob-code-inner">+	  (model.mean.<span class="x x-first x-last">pointSet.</span>findClosestPoint(mPt).id, nPt, littleNoise)</span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1L52"
+        data-line-number="52"></td>
+
+    <td class="code-review blob-code blob-code-context ">
+
+      <span class="blob-code-inner"> 	}</span>
+
+    </td>
+
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R82"
+        data-line-number="82"></td>
+
+    <td class="code-review blob-code blob-code-context">
+
+      <span class="blob-code-inner"> 	}</span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1L53"
+        data-line-number="53"></td>
+
+    <td class="code-review blob-code blob-code-context ">
+
+      <span class="blob-code-inner"> </span>
+
+    </td>
+
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R83"
+        data-line-number="83"></td>
+
+    <td class="code-review blob-code blob-code-context">
+
+      <span class="blob-code-inner"> </span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1L54"
+        data-line-number="54"></td>
+
+    <td class="code-review blob-code blob-code-context ">
+
+      <span class="blob-code-inner"> 	<span class="pl-k">val</span> <span class="pl-en">posterior</span> <span class="pl-k">=</span> model.posterior(trainingData.toIndexedSeq)</span>
+
+    </td>
+
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R84"
+        data-line-number="84"></td>
+
+    <td class="code-review blob-code blob-code-context">
+
+      <span class="blob-code-inner"> 	<span class="pl-k">val</span> <span class="pl-en">posterior</span> <span class="pl-k">=</span> model.posterior(trainingData.toIndexedSeq)</span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-deletion js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1L55"
+        data-line-number="55"></td>
+
+    <td class="code-review blob-code blob-code-deletion ">
+
+      <span class="blob-code-inner">-	show(posterior, <span class="pl-s"><span class="pl-pds">&quot;</span>posterior<span class="pl-pds">&quot;</span></span>)</span>
+
+    </td>
+
+    <td class="blob-num blob-num-addition js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R85"
+        data-line-number="85"></td>
+
+    <td class="code-review blob-code blob-code-addition">
+
+      <span class="blob-code-inner">+	<span class="pl-k">val</span> <span class="pl-en">posteriorGroup</span> <span class="pl-k">=</span> ui.createGroup(<span class="pl-s"><span class="pl-pds">&quot;</span>posterior<span class="pl-pds">&quot;</span></span>)</span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-empty empty-cell"></td>
+    <td class="blob-code blob-code-empty empty-cell"></td>
+
+    <td class="blob-num blob-num-addition js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R86"
+        data-line-number="86"></td>
+
+    <td class="code-review blob-code blob-code-addition">
+
+      <span class="blob-code-inner">+   	ui.show(posteriorGroup, posterior, <span class="pl-s"><span class="pl-pds">&quot;</span>posterior<span class="pl-pds">&quot;</span></span>)</span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1L56"
+        data-line-number="56"></td>
+
+    <td class="code-review blob-code blob-code-context ">
+
+      <span class="blob-code-inner"> </span>
+
+    </td>
+
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R87"
+        data-line-number="87"></td>
+
+    <td class="code-review blob-code blob-code-context">
+
+      <span class="blob-code-inner"> </span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1L57"
+        data-line-number="57"></td>
+
+    <td class="code-review blob-code blob-code-context ">
+
+      <span class="blob-code-inner"> 	<span class="pl-k">val</span> <span class="pl-en">modelLMs</span> <span class="pl-k">=</span> <span class="pl-en">LandmarkIO</span>.readLandmarksJson[_3D](<span class="pl-k">new</span> <span class="pl-en">File</span>(<span class="pl-s"><span class="pl-pds">&quot;</span>datasets/modelLandmarks.json<span class="pl-pds">&quot;</span></span>)).get</span>
+
+    </td>
+
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R88"
+        data-line-number="88"></td>
+
+    <td class="code-review blob-code blob-code-context">
+
+      <span class="blob-code-inner"> 	<span class="pl-k">val</span> <span class="pl-en">modelLMs</span> <span class="pl-k">=</span> <span class="pl-en">LandmarkIO</span>.readLandmarksJson[_3D](<span class="pl-k">new</span> <span class="pl-en">File</span>(<span class="pl-s"><span class="pl-pds">&quot;</span>datasets/modelLandmarks.json<span class="pl-pds">&quot;</span></span>)).get</span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-deletion js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1L58"
+        data-line-number="58"></td>
+
+    <td class="code-review blob-code blob-code-deletion ">
+
+      <span class="blob-code-inner">-	<span class="x x-first x-last">addLandmarksTo(</span> modelLMs, <span class="pl-s"><span class="pl-pds">"</span>model<span class="pl-pds">"</span></span>)</span>
+
+    </td>
+
+    <td class="blob-num blob-num-addition js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R89"
+        data-line-number="89"></td>
+
+    <td class="code-review blob-code blob-code-addition">
+
+      <span class="blob-code-inner">+	<span class="x x-first x-last">ui.show(modelGroup,</span> modelLMs, <span class="pl-s"><span class="pl-pds">"</span>model<span class="pl-pds">"</span></span>)</span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1L59"
+        data-line-number="59"></td>
+
+    <td class="code-review blob-code blob-code-context ">
+
+      <span class="blob-code-inner"> </span>
+
+    </td>
+
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R90"
+        data-line-number="90"></td>
+
+    <td class="code-review blob-code blob-code-context">
+
+      <span class="blob-code-inner"> </span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1L60"
+        data-line-number="60"></td>
+
+    <td class="code-review blob-code blob-code-context ">
+
+      <span class="blob-code-inner"> 	<span class="pl-k">val</span> <span class="pl-en">noselessLMs</span> <span class="pl-k">=</span> <span class="pl-en">LandmarkIO</span>.readLandmarksJson[_3D](<span class="pl-k">new</span> <span class="pl-en">File</span>(<span class="pl-s"><span class="pl-pds">&quot;</span>datasets/noselessLandmarks.json<span class="pl-pds">&quot;</span></span>)).get</span>
+
+    </td>
+
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R91"
+        data-line-number="91"></td>
+
+    <td class="code-review blob-code blob-code-context">
+
+      <span class="blob-code-inner"> 	<span class="pl-k">val</span> <span class="pl-en">noselessLMs</span> <span class="pl-k">=</span> <span class="pl-en">LandmarkIO</span>.readLandmarksJson[_3D](<span class="pl-k">new</span> <span class="pl-en">File</span>(<span class="pl-s"><span class="pl-pds">&quot;</span>datasets/noselessLandmarks.json<span class="pl-pds">&quot;</span></span>)).get</span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-deletion js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1L61"
+        data-line-number="61"></td>
+
+    <td class="code-review blob-code blob-code-deletion ">
+
+      <span class="blob-code-inner">-	<span class="x x-first x-last">addLandmarksTo(</span> noselessLMs, <span class="pl-s"><span class="pl-pds">"</span>noseless<span class="pl-pds">"</span></span>)</span>
+
+    </td>
+
+    <td class="blob-num blob-num-addition js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R92"
+        data-line-number="92"></td>
+
+    <td class="code-review blob-code blob-code-addition">
+
+      <span class="blob-code-inner">+	<span class="x x-first x-last">ui.show(targetGroup,</span> noselessLMs, <span class="pl-s"><span class="pl-pds">"</span>noseless<span class="pl-pds">"</span></span>)</span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1L62"
+        data-line-number="62"></td>
+
+    <td class="code-review blob-code blob-code-context ">
+
+      <span class="blob-code-inner"> </span>
+
+    </td>
+
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R93"
+        data-line-number="93"></td>
+
+    <td class="code-review blob-code blob-code-context">
+
+      <span class="blob-code-inner"> </span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-deletion js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1L63"
+        data-line-number="63"></td>
+
+    <td class="code-review blob-code blob-code-deletion ">
+
+      <span class="blob-code-inner">-	<span class="pl-k">val</span> <span class="pl-en">modelLandmarks</span> <span class="pl-k">=</span> <span class="x x-first">getLandmarksOf(</span><span class="pl-s"><span class="pl-pds x">"</span><span class="x">model</span><span class="pl-pds x">"</span></span><span class="x x-last">).get</span></span>
+
+    </td>
+
+    <td class="blob-num blob-num-addition js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R94"
+        data-line-number="94"></td>
+
+    <td class="code-review blob-code blob-code-addition">
+
+      <span class="blob-code-inner">+	<span class="pl-k">val</span> <span class="pl-en">modelLandmarks</span> <span class="pl-k">=</span> <span class="x x-first">ui.filter(modelGroup, (</span><span class="pl-v x">lv</span><span class="x">: </span><span class="pl-en x">LandmarkView</span><span class="x">) </span><span class="pl-k x">=&gt;</span><span class="x"> </span><span class="pl-c1 x">true</span><span class="x x-last">)</span></span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-deletion js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1L64"
+        data-line-number="64"></td>
+
+    <td class="code-review blob-code blob-code-deletion ">
+
+      <span class="blob-code-inner">-	<span class="pl-k">val</span> <span class="pl-en">noselessLandmarks</span> <span class="pl-k">=</span> <span class="x x-first">getLandmarksOf(</span><span class="pl-s"><span class="pl-pds x">"</span><span class="x">noseless</span><span class="pl-pds x">"</span></span><span class="x x-last">).get</span></span>
+
+    </td>
+
+    <td class="blob-num blob-num-addition js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R95"
+        data-line-number="95"></td>
+
+    <td class="code-review blob-code blob-code-addition">
+
+      <span class="blob-code-inner">+<span class="x x-first x-last">    </span>	<span class="pl-k">val</span> <span class="pl-en">noselessLandmarks</span> <span class="pl-k">=</span> <span class="x x-first">ui.filter(targetGroup, (</span><span class="pl-v x">lv</span><span class="x">: </span><span class="pl-en x">LandmarkView</span><span class="x">) </span><span class="pl-k x">=&gt;</span><span class="x"> </span><span class="pl-c1 x">true</span><span class="x x-last">)</span></span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1L65"
+        data-line-number="65"></td>
+
+    <td class="code-review blob-code blob-code-context ">
+
+      <span class="blob-code-inner"> </span>
+
+    </td>
+
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R96"
+        data-line-number="96"></td>
+
+    <td class="code-review blob-code blob-code-context">
+
+      <span class="blob-code-inner"> </span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-deletion js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1L66"
+        data-line-number="66"></td>
+
+    <td class="code-review blob-code blob-code-deletion ">
+
+      <span class="blob-code-inner">-	<span class="pl-k">val</span> <span class="pl-en x x-first x-last">trainingData</span> <span class="pl-k">=</span> (modelLandmarks zip noselessLandmarks).map{ <span class="pl-k">case</span> (mLm, nLm) <span class="pl-k">=&gt;</span> </span>
+
+    </td>
+
+    <td class="blob-num blob-num-addition js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R97"
+        data-line-number="97"></td>
+
+    <td class="code-review blob-code blob-code-addition">
+
+      <span class="blob-code-inner">+	<span class="pl-k">val</span> <span class="pl-en x x-first x-last">trainingData2</span> <span class="pl-k">=</span> (modelLandmarks zip noselessLandmarks).map{ <span class="pl-k">case</span> (mLm, nLm) <span class="pl-k">=&gt;</span> </span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-deletion js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1L67"
+        data-line-number="67"></td>
+
+    <td class="code-review blob-code blob-code-deletion ">
+
+      <span class="blob-code-inner">-	  (model.mean.findClosestPoint(mLm.point).id, nLm.point, littleNoise)</span>
+
+    </td>
+
+    <td class="blob-num blob-num-addition js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R98"
+        data-line-number="98"></td>
+
+    <td class="code-review blob-code blob-code-addition">
+
+      <span class="blob-code-inner">+	  (model.mean.<span class="x x-first x-last">pointSet.</span>findClosestPoint(mLm.<span class="x x-first x-last">landmark.</span>point).id, nLm<span class="x x-first x-last">.landmark</span>.point, littleNoise)</span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1L68"
+        data-line-number="68"></td>
+
+    <td class="code-review blob-code blob-code-context ">
+
+      <span class="blob-code-inner"> 	}</span>
+
+    </td>
+
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R99"
+        data-line-number="99"></td>
+
+    <td class="code-review blob-code blob-code-context">
+
+      <span class="blob-code-inner"> 	}</span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1L69"
+        data-line-number="69"></td>
+
+    <td class="code-review blob-code blob-code-context ">
+
+      <span class="blob-code-inner"> </span>
+
+    </td>
+
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R100"
+        data-line-number="100"></td>
+
+    <td class="code-review blob-code blob-code-context">
+
+      <span class="blob-code-inner"> </span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-deletion js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1L70"
+        data-line-number="70"></td>
+
+    <td class="code-review blob-code blob-code-deletion ">
+
+      <span class="blob-code-inner">-	<span class="pl-k">val</span> <span class="pl-en">betterPosterior</span> <span class="pl-k">=</span> model.posterior(trainingData.toIndexedSeq)</span>
+
+    </td>
+
+    <td class="blob-num blob-num-addition js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R101"
+        data-line-number="101"></td>
+
+    <td class="code-review blob-code blob-code-addition">
+
+      <span class="blob-code-inner">+	<span class="pl-k">val</span> <span class="pl-en">betterPosterior</span> <span class="pl-k">=</span> model.posterior(trainingData2.toIndexedSeq)</span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-deletion js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1L71"
+        data-line-number="71"></td>
+
+    <td class="code-review blob-code blob-code-deletion ">
+
+      <span class="blob-code-inner">-	show(betterPosterior, <span class="pl-s"><span class="pl-pds">&quot;</span>betterPosterior<span class="pl-pds">&quot;</span></span>)</span>
+
+    </td>
+
+    <td class="blob-num blob-num-addition js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R102"
+        data-line-number="102"></td>
+
+    <td class="code-review blob-code blob-code-addition">
+
+      <span class="blob-code-inner">+	<span class="pl-k">val</span> <span class="pl-en">betterPosteriorGroup</span> <span class="pl-k">=</span> ui.createGroup(<span class="pl-s"><span class="pl-pds">&quot;</span>better posterior<span class="pl-pds">&quot;</span></span>)</span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-empty empty-cell"></td>
+    <td class="blob-code blob-code-empty empty-cell"></td>
+
+    <td class="blob-num blob-num-addition js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R103"
+        data-line-number="103"></td>
+
+    <td class="code-review blob-code blob-code-addition">
+
+      <span class="blob-code-inner">+    	ui.show(betterPosteriorGroup, betterPosterior, <span class="pl-s"><span class="pl-pds">&quot;</span>betterPosterior<span class="pl-pds">&quot;</span></span>)</span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1L72"
+        data-line-number="72"></td>
+
+    <td class="code-review blob-code blob-code-context ">
+
+      <span class="blob-code-inner"> </span>
+
+    </td>
+
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R104"
+        data-line-number="104"></td>
+
+    <td class="code-review blob-code blob-code-context">
+
+      <span class="blob-code-inner"> </span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-deletion js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1L73"
+        data-line-number="73"></td>
+
+    <td class="code-review blob-code blob-code-deletion ">
+
+      <span class="blob-code-inner">-	<span class="pl-k">val</span> <span class="pl-en">nosePtIDs</span> <span class="pl-k">=</span> model.referenceMesh.pointIds.filter { id <span class="pl-k">=&gt;</span> </span>
+
+    </td>
+
+    <td class="blob-num blob-num-addition js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R105"
+        data-line-number="105"></td>
+
+    <td class="code-review blob-code blob-code-addition">
+
+      <span class="blob-code-inner">+	<span class="pl-k">val</span> <span class="pl-en">nosePtIDs</span> <span class="pl-k">=</span> model.referenceMesh.<span class="x x-first x-last">pointSet.</span>pointIds.filter { id <span class="pl-k">=&gt;</span> </span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-deletion js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1L74"
+        data-line-number="74"></td>
+
+    <td class="code-review blob-code blob-code-deletion ">
+
+      <span class="blob-code-inner">-	  (model.referenceMesh.point(id) <span class="pl-k">-</span> model.referenceMesh.point(<span class="pl-en">PointId</span>(<span class="pl-c1">8152</span>))).norm <span class="pl-k">&lt;=</span> <span class="pl-c1">42</span></span>
+
+    </td>
+
+    <td class="blob-num blob-num-addition js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R106"
+        data-line-number="106"></td>
+
+    <td class="code-review blob-code blob-code-addition">
+
+      <span class="blob-code-inner">+	  (model.referenceMesh.<span class="x x-first x-last">pointSet.</span>point(id) <span class="pl-k">-</span> model.referenceMesh<span class="x x-first x-last">.pointSet</span>.point(<span class="pl-en">PointId</span>(<span class="pl-c1">8152</span>))).norm <span class="pl-k">&lt;=</span> <span class="pl-c1">42</span></span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1L75"
+        data-line-number="75"></td>
+
+    <td class="code-review blob-code blob-code-context ">
+
+      <span class="blob-code-inner"> 	}</span>
+
+    </td>
+
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R107"
+        data-line-number="107"></td>
+
+    <td class="code-review blob-code blob-code-context">
+
+      <span class="blob-code-inner"> 	}</span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1L76"
+        data-line-number="76"></td>
+
+    <td class="code-review blob-code blob-code-context ">
+
+      <span class="blob-code-inner"> </span>
+
+    </td>
+
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R108"
+        data-line-number="108"></td>
+
+    <td class="code-review blob-code blob-code-context">
+
+      <span class="blob-code-inner"> </span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1L77"
+        data-line-number="77"></td>
+
+    <td class="code-review blob-code blob-code-context ">
+
+      <span class="blob-code-inner"> 	<span class="pl-k">val</span> <span class="pl-en">posteriorNoseModel</span> <span class="pl-k">=</span> betterPosterior.marginal(nosePtIDs.toIndexedSeq)</span>
+
+    </td>
+
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R109"
+        data-line-number="109"></td>
+
+    <td class="code-review blob-code blob-code-context">
+
+      <span class="blob-code-inner"> 	<span class="pl-k">val</span> <span class="pl-en">posteriorNoseModel</span> <span class="pl-k">=</span> betterPosterior.marginal(nosePtIDs.toIndexedSeq)</span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1L78"
+        data-line-number="78"></td>
+
+    <td class="code-review blob-code blob-code-context ">
+
+      <span class="blob-code-inner"> </span>
+
+    </td>
+
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R110"
+        data-line-number="110"></td>
+
+    <td class="code-review blob-code blob-code-context">
+
+      <span class="blob-code-inner"> </span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-deletion js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1L79"
+        data-line-number="79"></td>
+
+    <td class="code-review blob-code blob-code-deletion ">
+
+      <span class="blob-code-inner">-	show(posteriorNoseModel, <span class="pl-s"><span class="pl-pds">&quot;</span>posteriorNoseModel<span class="pl-pds">&quot;</span></span>)</span>
+
+        <span class="no-nl-marker tooltipped tooltipped-n" aria-label="No newline at end of file">
+          <svg aria-hidden="true" class="octicon octicon-no-newline" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path fill-rule="evenodd" d="M16 5v3c0 .55-.45 1-1 1h-3v2L9 8l3-3v2h2V5h2zM8 8c0 2.2-1.8 4-4 4s-4-1.8-4-4 1.8-4 4-4 4 1.8 4 4zM1.5 9.66L5.66 5.5C5.18 5.19 4.61 5 4 5 2.34 5 1 6.34 1 8c0 .61.19 1.17.5 1.66zM7 8c0-.61-.19-1.17-.5-1.66L2.34 10.5c.48.31 1.05.5 1.66.5 1.66 0 3-1.34 3-3z"/></svg>
+        </span>
+    </td>
+
+    <td class="blob-num blob-num-addition js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R111"
+        data-line-number="111"></td>
+
+    <td class="code-review blob-code blob-code-addition">
+
+      <span class="blob-code-inner">+	<span class="pl-k">val</span> <span class="pl-en">posteriorNoseGroup</span> <span class="pl-k">=</span> ui.createGroup(<span class="pl-s"><span class="pl-pds">&quot;</span>posterior nose model<span class="pl-pds">&quot;</span></span>)</span>
+
+    </td>
+</tr>
+<div class="js-file-content">
+
+        <div class="data highlight blob-wrapper">
+          <table class="diff-table tab-size  file-diff-split" data-tab-size="8">
+              <colgroup>
+                <col width="44">
+                <col>
+                <col width="44">
+                <col>
+              </colgroup>
+            
+
+
+
+    <tr>
+    <td class="blob-num blob-num-empty empty-cell"></td>
+    <td class="blob-code blob-code-empty empty-cell"></td>
+
+    <td class="blob-num blob-num-addition js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R1"
+        data-line-number="1"></td>
+
+    <td class="code-review blob-code blob-code-addition">
+
+      <span class="blob-code-inner">+<span class="pl-k">package</span> <span class="pl-en">com.example</span></span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1L1"
+        data-line-number="1"></td>
+
+    <td class="code-review blob-code blob-code-context ">
+
+      <span class="blob-code-inner"> </span>
+
+    </td>
+
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R2"
+        data-line-number="2"></td>
+
+    <td class="code-review blob-code blob-code-context">
+
+      <span class="blob-code-inner"> </span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-empty empty-cell"></td>
+    <td class="blob-code blob-code-empty empty-cell"></td>
+
+    <td class="blob-num blob-num-addition js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R3"
+        data-line-number="3"></td>
+
+    <td class="code-review blob-code blob-code-addition">
+
+      <span class="blob-code-inner">+<span class="pl-k">import</span> <span class="pl-v">java.awt.</span><span class="pl-v">Color</span></span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-empty empty-cell"></td>
+    <td class="blob-code blob-code-empty empty-cell"></td>
+
+    <td class="blob-num blob-num-addition js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R4"
+        data-line-number="4"></td>
+
+    <td class="code-review blob-code blob-code-addition">
+
+      <span class="blob-code-inner">+</span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-empty empty-cell"></td>
+    <td class="blob-code blob-code-empty empty-cell"></td>
+
+    <td class="blob-num blob-num-addition js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R5"
+        data-line-number="5"></td>
+
+    <td class="code-review blob-code blob-code-addition">
+
+      <span class="blob-code-inner">+<span class="pl-k">import</span> <span class="pl-v">scalismo.io.</span>{<span class="pl-v">LandmarkIO</span>, <span class="pl-v">MeshIO</span>, <span class="pl-v">StatismoIO</span>}</span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-empty empty-cell"></td>
+    <td class="blob-code blob-code-empty empty-cell"></td>
+
+    <td class="blob-num blob-num-addition js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R6"
+        data-line-number="6"></td>
+
+    <td class="code-review blob-code blob-code-addition">
+
+      <span class="blob-code-inner">+<span class="pl-k">import</span> <span class="pl-v">java.io.</span><span class="pl-v">File</span></span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-empty empty-cell"></td>
+    <td class="blob-code blob-code-empty empty-cell"></td>
+
+    <td class="blob-num blob-num-addition js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R7"
+        data-line-number="7"></td>
+
+    <td class="code-review blob-code blob-code-addition">
+
+      <span class="blob-code-inner">+</span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-empty empty-cell"></td>
+    <td class="blob-code blob-code-empty empty-cell"></td>
+
+    <td class="blob-num blob-num-addition js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R8"
+        data-line-number="8"></td>
+
+    <td class="code-review blob-code blob-code-addition">
+
+      <span class="blob-code-inner">+<span class="pl-k">import</span> <span class="pl-v">breeze.linalg.</span>{<span class="pl-v">DenseMatrix</span>, <span class="pl-v">DenseVector</span>}</span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-empty empty-cell"></td>
+    <td class="blob-code blob-code-empty empty-cell"></td>
+
+    <td class="blob-num blob-num-addition js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R9"
+        data-line-number="9"></td>
+
+    <td class="code-review blob-code blob-code-addition">
+
+      <span class="blob-code-inner">+<span class="pl-k">import</span> <span class="pl-v">scalismo.common.</span><span class="pl-v">_</span></span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-empty empty-cell"></td>
+    <td class="blob-code blob-code-empty empty-cell"></td>
+
+    <td class="blob-num blob-num-addition js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R10"
+        data-line-number="10"></td>
+
+    <td class="code-review blob-code blob-code-addition">
+
+      <span class="blob-code-inner">+<span class="pl-k">import</span> <span class="pl-v">scalismo.geometry.</span><span class="pl-v">_</span></span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-empty empty-cell"></td>
+    <td class="blob-code blob-code-empty empty-cell"></td>
+
+    <td class="blob-num blob-num-addition js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R11"
+        data-line-number="11"></td>
+
+    <td class="code-review blob-code blob-code-addition">
+
+      <span class="blob-code-inner">+<span class="pl-k">import</span> <span class="pl-v">scalismo.kernels.</span>{<span class="pl-v">DiagonalKernel</span>, <span class="pl-v">GaussianKernel</span>, <span class="pl-v">MatrixValuedPDKernel</span>, <span class="pl-v">PDKernel</span>}</span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-empty empty-cell"></td>
+    <td class="blob-code blob-code-empty empty-cell"></td>
+
+    <td class="blob-num blob-num-addition js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R12"
+        data-line-number="12"></td>
+
+    <td class="code-review blob-code blob-code-addition">
+
+      <span class="blob-code-inner">+<span class="pl-k">import</span> <span class="pl-v">scalismo.numerics.</span><span class="pl-v">UniformMeshSampler3D</span></span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-empty empty-cell"></td>
+    <td class="blob-code blob-code-empty empty-cell"></td>
+
+    <td class="blob-num blob-num-addition js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R13"
+        data-line-number="13"></td>
+
+    <td class="code-review blob-code blob-code-addition">
+
+      <span class="blob-code-inner">+<span class="pl-k">import</span> <span class="pl-v">scalismo.statisticalmodel.</span><span class="pl-v">_</span></span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-empty empty-cell"></td>
+    <td class="blob-code blob-code-empty empty-cell"></td>
+
+    <td class="blob-num blob-num-addition js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R14"
+        data-line-number="14"></td>
+
+    <td class="code-review blob-code blob-code-addition">
+
+      <span class="blob-code-inner">+<span class="pl-k">import</span> <span class="pl-v">scalismo.ui.api.</span>{<span class="pl-v">LandmarkView</span>, <span class="pl-v">ScalismoUI</span>}</span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-empty empty-cell"></td>
+    <td class="blob-code blob-code-empty empty-cell"></td>
+
+    <td class="blob-num blob-num-addition js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R15"
+        data-line-number="15"></td>
+
+    <td class="code-review blob-code blob-code-addition">
+
+      <span class="blob-code-inner">+</span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-empty empty-cell"></td>
+    <td class="blob-code blob-code-empty empty-cell"></td>
+
+    <td class="blob-num blob-num-addition js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R16"
+        data-line-number="16"></td>
+
+    <td class="code-review blob-code blob-code-addition">
+
+      <span class="blob-code-inner">+<span class="pl-k">object</span> <span class="pl-en">ShapeCompletionTutorial</span> {</span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-empty empty-cell"></td>
+    <td class="blob-code blob-code-empty empty-cell"></td>
+
+    <td class="blob-num blob-num-addition js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R17"
+        data-line-number="17"></td>
+
+    <td class="code-review blob-code blob-code-addition">
+
+      <span class="blob-code-inner">+</span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-empty empty-cell"></td>
+    <td class="blob-code blob-code-empty empty-cell"></td>
+
+    <td class="blob-num blob-num-addition js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R18"
+        data-line-number="18"></td>
+
+    <td class="code-review blob-code blob-code-addition">
+
+      <span class="blob-code-inner">+  <span class="pl-k">def</span> <span class="pl-en">main</span>(<span class="pl-v">args</span>: <span class="pl-en">Array</span>[<span class="pl-k">String</span>]) {</span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-empty empty-cell"></td>
+    <td class="blob-code blob-code-empty empty-cell"></td>
+
+    <td class="blob-num blob-num-addition js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R19"
+        data-line-number="19"></td>
+
+    <td class="code-review blob-code blob-code-addition">
+
+      <span class="blob-code-inner">+</span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-empty empty-cell"></td>
+    <td class="blob-code blob-code-empty empty-cell"></td>
+
+    <td class="blob-num blob-num-addition js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R20"
+        data-line-number="20"></td>
+
+    <td class="code-review blob-code blob-code-addition">
+
+      <span class="blob-code-inner">+     <span class="pl-c"><span class="pl-c">//</span> required to initialize native libraries (VTK, HDF5 ..)</span></span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-empty empty-cell"></td>
+    <td class="blob-code blob-code-empty empty-cell"></td>
+
+    <td class="blob-num blob-num-addition js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R21"
+        data-line-number="21"></td>
+
+    <td class="code-review blob-code blob-code-addition">
+
+      <span class="blob-code-inner">+     scalismo.initialize()</span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-empty empty-cell"></td>
+    <td class="blob-code blob-code-empty empty-cell"></td>
+
+    <td class="blob-num blob-num-addition js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R22"
+        data-line-number="22"></td>
+
+    <td class="code-review blob-code blob-code-addition">
+
+      <span class="blob-code-inner">+     <span class="pl-k">val</span> <span class="pl-en">ui</span> <span class="pl-k">=</span> <span class="pl-en">ScalismoUI</span>()</span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-empty empty-cell"></td>
+    <td class="blob-code blob-code-empty empty-cell"></td>
+
+    <td class="blob-num blob-num-addition js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R23"
+        data-line-number="23"></td>
+
+    <td class="code-review blob-code blob-code-addition">
+
+      <span class="blob-code-inner">+   </span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1L2"
+        data-line-number="2"></td>
+
+    <td class="code-review blob-code blob-code-context ">
+
+      <span class="blob-code-inner">  <span class="pl-k">val</span> <span class="pl-en">noseless</span> <span class="pl-k">=</span> <span class="pl-en">MeshIO</span>.readMesh(<span class="pl-k">new</span> <span class="pl-en">File</span>(<span class="pl-s"><span class="pl-pds">&quot;</span>datasets/noseless.stl<span class="pl-pds">&quot;</span></span>)).get</span>
+
+    </td>
+
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R24"
+        data-line-number="24"></td>
+
+    <td class="code-review blob-code blob-code-context">
+
+      <span class="blob-code-inner">  <span class="pl-k">val</span> <span class="pl-en">noseless</span> <span class="pl-k">=</span> <span class="pl-en">MeshIO</span>.readMesh(<span class="pl-k">new</span> <span class="pl-en">File</span>(<span class="pl-s"><span class="pl-pds">&quot;</span>datasets/noseless.stl<span class="pl-pds">&quot;</span></span>)).get</span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1L3"
+        data-line-number="3"></td>
+
+    <td class="code-review blob-code blob-code-context ">
+
+      <span class="blob-code-inner"> </span>
+
+    </td>
+
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R25"
+        data-line-number="25"></td>
+
+    <td class="code-review blob-code blob-code-context">
+
+      <span class="blob-code-inner"> </span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-deletion js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1L4"
+        data-line-number="4"></td>
+
+    <td class="code-review blob-code blob-code-deletion ">
+
+      <span class="blob-code-inner">- show(noseless,<span class="pl-s"><span class="pl-pds">&quot;</span>noseless<span class="pl-pds">&quot;</span></span>)</span>
+
+    </td>
+
+    <td class="blob-num blob-num-addition js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R26"
+        data-line-number="26"></td>
+
+    <td class="code-review blob-code blob-code-addition">
+
+      <span class="blob-code-inner">+ <span class="pl-k">val</span> <span class="pl-en">targetGroup</span> <span class="pl-k">=</span> ui.createGroup(<span class="pl-s"><span class="pl-pds">&quot;</span>noseless<span class="pl-pds">&quot;</span></span>)</span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-empty empty-cell"></td>
+    <td class="blob-code blob-code-empty empty-cell"></td>
+
+    <td class="blob-num blob-num-addition js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R27"
+        data-line-number="27"></td>
+
+    <td class="code-review blob-code blob-code-addition">
+
+      <span class="blob-code-inner">+     <span class="pl-k">val</span> <span class="pl-en">targetView</span> <span class="pl-k">=</span> ui.show(targetGroup, noseless, <span class="pl-s"><span class="pl-pds">&quot;</span>noseless<span class="pl-pds">&quot;</span></span>)</span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-empty empty-cell"></td>
+    <td class="blob-code blob-code-empty empty-cell"></td>
+
+    <td class="blob-num blob-num-addition js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R28"
+        data-line-number="28"></td>
+
+    <td class="code-review blob-code blob-code-addition">
+
+      <span class="blob-code-inner">+     targetView.color <span class="pl-k">=</span> <span class="pl-en">Color</span>.<span class="pl-en">PINK</span></span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1L5"
+        data-line-number="5"></td>
+
+    <td class="code-review blob-code blob-code-context ">
+
+      <span class="blob-code-inner"> </span>
+
+    </td>
+
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R29"
+        data-line-number="29"></td>
+
+    <td class="code-review blob-code blob-code-context">
+
+      <span class="blob-code-inner"> </span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1L6"
+        data-line-number="6"></td>
+
+    <td class="code-review blob-code blob-code-context ">
+
+      <span class="blob-code-inner">  <span class="pl-k">val</span> <span class="pl-en">littleModel</span> <span class="pl-k">=</span> <span class="pl-en">StatismoIO</span>.readStatismoMeshModel(<span class="pl-k">new</span> <span class="pl-en">File</span>(<span class="pl-s"><span class="pl-pds">&quot;</span>datasets/model.h5<span class="pl-pds">&quot;</span></span>)).get</span>
+
+    </td>
+
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R30"
+        data-line-number="30"></td>
+
+    <td class="code-review blob-code blob-code-context">
+
+      <span class="blob-code-inner">  <span class="pl-k">val</span> <span class="pl-en">littleModel</span> <span class="pl-k">=</span> <span class="pl-en">StatismoIO</span>.readStatismoMeshModel(<span class="pl-k">new</span> <span class="pl-en">File</span>(<span class="pl-s"><span class="pl-pds">&quot;</span>datasets/model.h5<span class="pl-pds">&quot;</span></span>)).get</span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1L7"
+        data-line-number="7"></td>
+
+    <td class="code-review blob-code blob-code-context ">
+
+      <span class="blob-code-inner"> </span>
+
+    </td>
+
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R31"
+        data-line-number="31"></td>
+
+    <td class="code-review blob-code blob-code-context">
+
+      <span class="blob-code-inner"> </span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-deletion js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1L8"
+        data-line-number="8"></td>
+
+    <td class="code-review blob-code blob-code-deletion ">
+
+      <span class="blob-code-inner">- show(littleModel, <span class="pl-s"><span class="pl-pds">&quot;</span>littleModel<span class="pl-pds">&quot;</span></span>)</span>
+
+    </td>
+
+    <td class="blob-num blob-num-addition js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R32"
+        data-line-number="32"></td>
+
+    <td class="code-review blob-code blob-code-addition">
+
+      <span class="blob-code-inner">+ <span class="pl-k">val</span> <span class="pl-en">littleModelGroup</span> <span class="pl-k">=</span> ui.createGroup(<span class="pl-s"><span class="pl-pds">&quot;</span>littleModel group<span class="pl-pds">&quot;</span></span>)</span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-empty empty-cell"></td>
+    <td class="blob-code blob-code-empty empty-cell"></td>
+
+    <td class="blob-num blob-num-addition js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R33"
+        data-line-number="33"></td>
+
+    <td class="code-review blob-code blob-code-addition">
+
+      <span class="blob-code-inner">+     <span class="pl-k">val</span> <span class="pl-en">littleModelView</span> <span class="pl-k">=</span> ui.show(littleModelGroup, littleModel, <span class="pl-s"><span class="pl-pds">&quot;</span>littleModel<span class="pl-pds">&quot;</span></span>)</span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-empty empty-cell"></td>
+    <td class="blob-code blob-code-empty empty-cell"></td>
+
+    <td class="blob-num blob-num-addition js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R34"
+        data-line-number="34"></td>
+
+    <td class="code-review blob-code blob-code-addition">
+
+      <span class="blob-code-inner">+     littleModelView.meshView.color <span class="pl-k">=</span> <span class="pl-en">Color</span>.<span class="pl-en">ORANGE</span></span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1L9"
+        data-line-number="9"></td>
+
+    <td class="code-review blob-code blob-code-context ">
+
+      <span class="blob-code-inner"> </span>
+
+    </td>
+
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R35"
+        data-line-number="35"></td>
+
+    <td class="code-review blob-code blob-code-context">
+
+      <span class="blob-code-inner"> </span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1L10"
+        data-line-number="10"></td>
+
+    <td class="code-review blob-code blob-code-context ">
+
+      <span class="blob-code-inner">  <span class="pl-k">val</span> <span class="pl-en">zeroMean</span> <span class="pl-k">=</span> <span class="pl-en">VectorField</span>(<span class="pl-en">RealSpace</span>[_3D], (pt<span class="pl-k">:</span><span class="pl-en">Point</span>[_3D]) <span class="pl-k">=&gt;</span> <span class="pl-en">Vector</span>(<span class="pl-c1">0</span>,<span class="pl-c1">0</span>,<span class="pl-c1">0</span>))</span>
+
+    </td>
+
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R36"
+        data-line-number="36"></td>
+
+    <td class="code-review blob-code blob-code-context">
+
+      <span class="blob-code-inner">  <span class="pl-k">val</span> <span class="pl-en">zeroMean</span> <span class="pl-k">=</span> <span class="pl-en">VectorField</span>(<span class="pl-en">RealSpace</span>[_3D], (pt<span class="pl-k">:</span><span class="pl-en">Point</span>[_3D]) <span class="pl-k">=&gt;</span> <span class="pl-en">Vector</span>(<span class="pl-c1">0</span>,<span class="pl-c1">0</span>,<span class="pl-c1">0</span>))</span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1L11"
+        data-line-number="11"></td>
+
+    <td class="code-review blob-code blob-code-context ">
+
+      <span class="blob-code-inner">  <span class="pl-k">val</span> <span class="pl-en">scalarValuedKernel</span> <span class="pl-k">=</span> <span class="pl-en">GaussianKernel</span>[_3D](<span class="pl-c1">30</span>) <span class="pl-k">*</span> <span class="pl-c1">10</span> </span>
+
+    </td>
+
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R37"
+        data-line-number="37"></td>
+
+    <td class="code-review blob-code blob-code-context">
+
+      <span class="blob-code-inner">  <span class="pl-k">val</span> <span class="pl-en">scalarValuedKernel</span> <span class="pl-k">=</span> <span class="pl-en">GaussianKernel</span>[_3D](<span class="pl-c1">30</span>) <span class="pl-k">*</span> <span class="pl-c1">10</span> </span>
+
+    </td>
+</tr>
+
+
+      <tr data-position="40">
+    <td id="diff-052accc69610e0515fc6a3107270d1b1L14" class="blob-num blob-num-hunk" data-line-number="..."></td>
+    <td class="blob-code blob-code-inner blob-code-hunk" colspan="3">@@ -15,9 +41,9 @@</td>
+  </tr>
+
+
+    <tr>
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1L15"
+        data-line-number="15"></td>
+
+    <td class="code-review blob-code blob-code-context ">
+
+      <span class="blob-code-inner">    <span class="pl-k">override</span> <span class="pl-k">def</span> <span class="pl-en">k</span>(<span class="pl-v">x</span>: <span class="pl-en">Point</span>[_3D], <span class="pl-v">y</span>: <span class="pl-en">Point</span>[_3D]) <span class="pl-k">=</span> ker(<span class="pl-en">Point</span>(x(<span class="pl-c1">0</span>) <span class="pl-k">*</span> <span class="pl-k">-</span><span class="pl-c1">1f</span> ,x(<span class="pl-c1">1</span>), x(<span class="pl-c1">2</span>)), y)</span>
+
+    </td>
+
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R41"
+        data-line-number="41"></td>
+
+    <td class="code-review blob-code blob-code-context">
+
+      <span class="blob-code-inner">    <span class="pl-k">override</span> <span class="pl-k">def</span> <span class="pl-en">k</span>(<span class="pl-v">x</span>: <span class="pl-en">Point</span>[_3D], <span class="pl-v">y</span>: <span class="pl-en">Point</span>[_3D]) <span class="pl-k">=</span> ker(<span class="pl-en">Point</span>(x(<span class="pl-c1">0</span>) <span class="pl-k">*</span> <span class="pl-k">-</span><span class="pl-c1">1f</span> ,x(<span class="pl-c1">1</span>), x(<span class="pl-c1">2</span>)), y)</span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1L16"
+        data-line-number="16"></td>
+
+    <td class="code-review blob-code blob-code-context ">
+
+      <span class="blob-code-inner">  }</span>
+
+    </td>
+
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R42"
+        data-line-number="42"></td>
+
+    <td class="code-review blob-code blob-code-context">
+
+      <span class="blob-code-inner">  }</span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1L17"
+        data-line-number="17"></td>
+
+    <td class="code-review blob-code blob-code-context ">
+
+      <span class="blob-code-inner"> </span>
+
+    </td>
+
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R43"
+        data-line-number="43"></td>
+
+    <td class="code-review blob-code blob-code-context">
+
+      <span class="blob-code-inner"> </span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-deletion js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1L18"
+        data-line-number="18"></td>
+
+    <td class="code-review blob-code blob-code-deletion ">
+
+      <span class="blob-code-inner">- <span class="pl-k">def</span> <span class="pl-en">SymmetrizeKernel</span>(<span class="pl-v">ker</span> : <span class="pl-en">PDKernel</span>[_3D]) <span class="pl-k">:</span> <span class="pl-en">MatrixValuedPDKernel</span>[_3D<span class="x x-first x-last">,_3D</span>] <span class="pl-k">=</span> {</span>
+
+    </td>
+
+    <td class="blob-num blob-num-addition js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R44"
+        data-line-number="44"></td>
+
+    <td class="code-review blob-code blob-code-addition">
+
+      <span class="blob-code-inner">+ <span class="pl-k">def</span> <span class="pl-en">SymmetrizeKernel</span>(<span class="pl-v">ker</span> : <span class="pl-en">PDKernel</span>[_3D]) <span class="pl-k">:</span> <span class="pl-en">MatrixValuedPDKernel</span>[_3D] <span class="pl-k">=</span> {</span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1L19"
+        data-line-number="19"></td>
+
+    <td class="code-review blob-code blob-code-context ">
+
+      <span class="blob-code-inner">     <span class="pl-k">val</span> <span class="pl-en">xmirrored</span> <span class="pl-k">=</span> <span class="pl-en">XmirroredKernel</span>(ker)</span>
+
+    </td>
+
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R45"
+        data-line-number="45"></td>
+
+    <td class="code-review blob-code blob-code-context">
+
+      <span class="blob-code-inner">     <span class="pl-k">val</span> <span class="pl-en">xmirrored</span> <span class="pl-k">=</span> <span class="pl-en">XmirroredKernel</span>(ker)</span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-deletion js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1L20"
+        data-line-number="20"></td>
+
+    <td class="code-review blob-code blob-code-deletion ">
+
+      <span class="blob-code-inner">-    <span class="pl-k">val</span> <span class="pl-en">k1</span> <span class="pl-k">=</span> <span class="pl-en">DiagonalKernel</span>(ker) </span>
+
+    </td>
+
+    <td class="blob-num blob-num-addition js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R46"
+        data-line-number="46"></td>
+
+    <td class="code-review blob-code blob-code-addition">
+
+      <span class="blob-code-inner">+    <span class="pl-k">val</span> <span class="pl-en">k1</span> <span class="pl-k">=</span> <span class="pl-en">DiagonalKernel</span>(ker<span class="x x-first">, </span><span class="pl-c1 x x-last">3</span>) </span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1L21"
+        data-line-number="21"></td>
+
+    <td class="code-review blob-code blob-code-context ">
+
+      <span class="blob-code-inner">     <span class="pl-k">val</span> <span class="pl-en">k2</span> <span class="pl-k">=</span> <span class="pl-en">DiagonalKernel</span>(xmirrored <span class="pl-k">*</span> <span class="pl-k">-</span><span class="pl-c1">1f</span>, xmirrored, xmirrored)  </span>
+
+    </td>
+
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R47"
+        data-line-number="47"></td>
+
+    <td class="code-review blob-code blob-code-context">
+
+      <span class="blob-code-inner">     <span class="pl-k">val</span> <span class="pl-en">k2</span> <span class="pl-k">=</span> <span class="pl-en">DiagonalKernel</span>(xmirrored <span class="pl-k">*</span> <span class="pl-k">-</span><span class="pl-c1">1f</span>, xmirrored, xmirrored)  </span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1L22"
+        data-line-number="22"></td>
+
+    <td class="code-review blob-code blob-code-context ">
+
+      <span class="blob-code-inner">     k1 <span class="pl-k">+</span> k2</span>
+
+    </td>
+
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R48"
+        data-line-number="48"></td>
+
+    <td class="code-review blob-code blob-code-context">
+
+      <span class="blob-code-inner">     k1 <span class="pl-k">+</span> k2</span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1L23"
+        data-line-number="23"></td>
+
+    <td class="code-review blob-code blob-code-context ">
+
+      <span class="blob-code-inner">  }</span>
+
+    </td>
+
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R49"
+        data-line-number="49"></td>
+
+    <td class="code-review blob-code blob-code-context">
+
+      <span class="blob-code-inner">  }</span>
+
+    </td>
+</tr>
+
+
+      <tr data-position="52">
+    <td id="diff-052accc69610e0515fc6a3107270d1b1L25" class="blob-num blob-num-hunk" data-line-number="..."></td>
+    <td class="blob-code blob-code-inner blob-code-hunk" colspan="3">@@ -26,54 +52,64 @@</td>
+  </tr>
+
+
+    <tr>
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1L26"
+        data-line-number="26"></td>
+
+    <td class="code-review blob-code blob-code-context ">
+
+      <span class="blob-code-inner"> </span>
+
+    </td>
+
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R52"
+        data-line-number="52"></td>
+
+    <td class="code-review blob-code blob-code-context">
+
+      <span class="blob-code-inner"> </span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1L27"
+        data-line-number="27"></td>
+
+    <td class="code-review blob-code blob-code-context ">
+
+      <span class="blob-code-inner">  <span class="pl-k">val</span> <span class="pl-en">gp</span> <span class="pl-k">=</span> <span class="pl-en">GaussianProcess</span>(zeroMean, sim)</span>
+
+    </td>
+
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R53"
+        data-line-number="53"></td>
+
+    <td class="code-review blob-code blob-code-context">
+
+      <span class="blob-code-inner">  <span class="pl-k">val</span> <span class="pl-en">gp</span> <span class="pl-k">=</span> <span class="pl-en">GaussianProcess</span>(zeroMean, sim)</span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1L28"
+        data-line-number="28"></td>
+
+    <td class="code-review blob-code blob-code-context ">
+
+      <span class="blob-code-inner"> </span>
+
+    </td>
+
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R54"
+        data-line-number="54"></td>
+
+    <td class="code-review blob-code blob-code-context">
+
+      <span class="blob-code-inner"> </span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-deletion js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1L29"
+        data-line-number="29"></td>
+
+    <td class="code-review blob-code blob-code-deletion ">
+
+      <span class="blob-code-inner">- <span class="pl-k">val</span> <span class="pl-en">model</span> <span class="pl-k">=</span> <span class="pl-en">StatisticalMeshModel</span>.augmentModel(littleModel, gp, <span class="pl-c1">50</span>)</span>
+
+    </td>
+
+    <td class="blob-num blob-num-addition js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R55"
+        data-line-number="55"></td>
+
+    <td class="code-review blob-code blob-code-addition">
+
+      <span class="blob-code-inner">+ <span class="pl-k">val</span> <span class="pl-en">sampler</span> <span class="pl-k">=</span> <span class="pl-en">UniformMeshSampler3D</span>(littleModel.referenceMesh, <span class="pl-c1">500</span>)</span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-empty empty-cell"></td>
+    <td class="blob-code blob-code-empty empty-cell"></td>
+
+    <td class="blob-num blob-num-addition js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R56"
+        data-line-number="56"></td>
+
+    <td class="code-review blob-code blob-code-addition">
+
+      <span class="blob-code-inner">+     <span class="pl-k">val</span> <span class="pl-en">lowRankGP</span> <span class="pl-k">=</span> <span class="pl-en">LowRankGaussianProcess</span>.approximateGP(gp, sampler, <span class="pl-c1">50</span>)</span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-empty empty-cell"></td>
+    <td class="blob-code blob-code-empty empty-cell"></td>
+
+    <td class="blob-num blob-num-addition js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R57"
+        data-line-number="57"></td>
+
+    <td class="code-review blob-code blob-code-addition">
+
+      <span class="blob-code-inner">+     <span class="pl-k">val</span> <span class="pl-en">model</span> <span class="pl-k">=</span> <span class="pl-en">StatisticalMeshModel</span>.augmentModel(littleModel, lowRankGP)</span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1L30"
+        data-line-number="30"></td>
+
+    <td class="code-review blob-code blob-code-context ">
+
+      <span class="blob-code-inner">  </span>
+
+    </td>
+
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R58"
+        data-line-number="58"></td>
+
+    <td class="code-review blob-code blob-code-context">
+
+      <span class="blob-code-inner">  </span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-deletion js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1L31"
+        data-line-number="31"></td>
+
+    <td class="code-review blob-code blob-code-deletion ">
+
+      <span class="blob-code-inner">-   show(model, <span class="pl-s"><span class="pl-pds">&quot;</span>model<span class="pl-pds">&quot;</span></span>)</span>
+
+    </td>
+
+    <td class="blob-num blob-num-addition js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R59"
+        data-line-number="59"></td>
+
+    <td class="code-review blob-code blob-code-addition">
+
+      <span class="blob-code-inner">+   <span class="pl-k">val</span> <span class="pl-en">modelGroup</span> <span class="pl-k">=</span> ui.createGroup(<span class="pl-s"><span class="pl-pds">&quot;</span>model group<span class="pl-pds">&quot;</span></span>)</span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-empty empty-cell"></td>
+    <td class="blob-code blob-code-empty empty-cell"></td>
+
+    <td class="blob-num blob-num-addition js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R60"
+        data-line-number="60"></td>
+
+    <td class="code-review blob-code blob-code-addition">
+
+      <span class="blob-code-inner">+     ui.show(modelGroup, model, <span class="pl-s"><span class="pl-pds">&quot;</span>model<span class="pl-pds">&quot;</span></span>)</span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1L32"
+        data-line-number="32"></td>
+
+    <td class="code-review blob-code blob-code-context ">
+
+      <span class="blob-code-inner"> </span>
+
+    </td>
+
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R61"
+        data-line-number="61"></td>
+
+    <td class="code-review blob-code blob-code-context">
+
+      <span class="blob-code-inner"> </span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-deletion js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1L33"
+        data-line-number="33"></td>
+
+    <td class="code-review blob-code blob-code-deletion ">
+
+      <span class="blob-code-inner">- remove(<span class="pl-s"><span class="pl-pds x x-first">"</span><span class="x">littleModel</span><span class="pl-pds x x-last">"</span></span>)</span>
+
+    </td>
+
+    <td class="blob-num blob-num-addition js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R62"
+        data-line-number="62"></td>
+
+    <td class="code-review blob-code blob-code-addition">
+
+      <span class="blob-code-inner">+ <span class="x x-first x-last">littleModelGroup.</span>remove()</span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1L34"
+        data-line-number="34"></td>
+
+    <td class="code-review blob-code blob-code-context ">
+
+      <span class="blob-code-inner"> </span>
+
+    </td>
+
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R63"
+        data-line-number="63"></td>
+
+    <td class="code-review blob-code blob-code-context">
+
+      <span class="blob-code-inner"> </span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1L35"
+        data-line-number="35"></td>
+
+    <td class="code-review blob-code blob-code-context ">
+
+      <span class="blob-code-inner">  <span class="pl-k">val</span> <span class="pl-en">lms</span> <span class="pl-k">=</span> <span class="pl-en">LandmarkIO</span>.readLandmarksJson[_3D](<span class="pl-k">new</span> <span class="pl-en">File</span>(<span class="pl-s"><span class="pl-pds">&quot;</span>datasets/noseFittingLandmarks.json<span class="pl-pds">&quot;</span></span>)).get</span>
+
+    </td>
+
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R64"
+        data-line-number="64"></td>
+
+    <td class="code-review blob-code blob-code-context">
+
+      <span class="blob-code-inner">  <span class="pl-k">val</span> <span class="pl-en">lms</span> <span class="pl-k">=</span> <span class="pl-en">LandmarkIO</span>.readLandmarksJson[_3D](<span class="pl-k">new</span> <span class="pl-en">File</span>(<span class="pl-s"><span class="pl-pds">&quot;</span>datasets/noseFittingLandmarks.json<span class="pl-pds">&quot;</span></span>)).get</span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1L36"
+        data-line-number="36"></td>
+
+    <td class="code-review blob-code blob-code-context ">
+
+      <span class="blob-code-inner"> </span>
+
+    </td>
+
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R65"
+        data-line-number="65"></td>
+
+    <td class="code-review blob-code blob-code-context">
+
+      <span class="blob-code-inner"> </span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-deletion js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1L37"
+        data-line-number="37"></td>
+
+    <td class="code-review blob-code blob-code-deletion ">
+
+      <span class="blob-code-inner">- <span class="x x-first x-last">addLandmarksTo(</span>lms, <span class="pl-s"><span class="pl-pds">"</span>noseless<span class="pl-pds">"</span></span>)</span>
+
+    </td>
+
+    <td class="blob-num blob-num-addition js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R66"
+        data-line-number="66"></td>
+
+    <td class="code-review blob-code blob-code-addition">
+
+      <span class="blob-code-inner">+ <span class="x x-first x-last">ui.show(targetGroup, </span>lms, <span class="pl-s"><span class="pl-pds">"</span>noseless<span class="pl-pds">"</span></span>)</span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1L38"
+        data-line-number="38"></td>
+
+    <td class="code-review blob-code blob-code-context ">
+
+      <span class="blob-code-inner"> </span>
+
+    </td>
+
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R67"
+        data-line-number="67"></td>
+
+    <td class="code-review blob-code blob-code-context">
+
+      <span class="blob-code-inner"> </span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1L39"
+        data-line-number="39"></td>
+
+    <td class="code-review blob-code blob-code-context ">
+
+      <span class="blob-code-inner">  <span class="pl-c"><span class="pl-c">//</span> execute this only if you were unable to click the landmarks</span></span>
+
+    </td>
+
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R68"
+        data-line-number="68"></td>
+
+    <td class="code-review blob-code blob-code-context">
+
+      <span class="blob-code-inner">  <span class="pl-c"><span class="pl-c">//</span> execute this only if you were unable to click the landmarks</span></span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1L40"
+        data-line-number="40"></td>
+
+    <td class="code-review blob-code blob-code-context ">
+
+      <span class="blob-code-inner">  <span class="pl-k">val</span> <span class="pl-en">lm</span> <span class="pl-k">=</span> <span class="pl-en">LandmarkIO</span>.readLandmarksJson[_3D](<span class="pl-k">new</span> <span class="pl-en">File</span>(<span class="pl-s"><span class="pl-pds">&quot;</span>datasets/noseFittingModelLms.json<span class="pl-pds">&quot;</span></span>)).get</span>
+
+    </td>
+
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R69"
+        data-line-number="69"></td>
+
+    <td class="code-review blob-code blob-code-context">
+
+      <span class="blob-code-inner">  <span class="pl-k">val</span> <span class="pl-en">lm</span> <span class="pl-k">=</span> <span class="pl-en">LandmarkIO</span>.readLandmarksJson[_3D](<span class="pl-k">new</span> <span class="pl-en">File</span>(<span class="pl-s"><span class="pl-pds">&quot;</span>datasets/noseFittingModelLms.json<span class="pl-pds">&quot;</span></span>)).get</span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1L41"
+        data-line-number="41"></td>
+
+    <td class="code-review blob-code blob-code-context ">
+
+      <span class="blob-code-inner"> </span>
+
+    </td>
+
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R70"
+        data-line-number="70"></td>
+
+    <td class="code-review blob-code blob-code-context">
+
+      <span class="blob-code-inner"> </span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-deletion js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1L42"
+        data-line-number="42"></td>
+
+    <td class="code-review blob-code blob-code-deletion ">
+
+      <span class="blob-code-inner">- <span class="x x-first x-last">addLandmarksTo(</span>lm,<span class="pl-s"><span class="pl-pds">"</span>model<span class="pl-pds">"</span></span>)</span>
+
+    </td>
+
+    <td class="blob-num blob-num-addition js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R71"
+        data-line-number="71"></td>
+
+    <td class="code-review blob-code blob-code-addition">
+
+      <span class="blob-code-inner">+ <span class="x x-first x-last">ui.show(modelGroup, </span>lm,<span class="x x-first x-last"> </span><span class="pl-s"><span class="pl-pds">"</span>model<span class="pl-pds">"</span></span>)</span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1L43"
+        data-line-number="43"></td>
+
+    <td class="code-review blob-code blob-code-context ">
+
+      <span class="blob-code-inner"> </span>
+
+    </td>
+
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R72"
+        data-line-number="72"></td>
+
+    <td class="code-review blob-code blob-code-context">
+
+      <span class="blob-code-inner"> </span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-deletion js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1L44"
+        data-line-number="44"></td>
+
+    <td class="code-review blob-code blob-code-deletion ">
+
+      <span class="blob-code-inner">- <span class="pl-k">val</span> <span class="pl-en">modelPts</span> <span class="pl-k">:</span> <span class="pl-en">Seq</span>[<span class="pl-en">Point</span>[_3D]] <span class="pl-k">=</span> getLandmarksOf(<span class="pl-s"><span class="pl-pds">&quot;</span>model<span class="pl-pds">&quot;</span></span>).get.map{lm <span class="pl-k">=&gt;</span> lm.point}</span>
+
+    </td>
+
+    <td class="blob-num blob-num-addition js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R73"
+        data-line-number="73"></td>
+
+    <td class="code-review blob-code blob-code-addition">
+
+      <span class="blob-code-inner">+ <span class="pl-k">val</span> <span class="pl-en">modelLandmarkViews</span> <span class="pl-k">=</span> ui.filter(modelGroup, (<span class="pl-v">lv</span>: <span class="pl-en">LandmarkView</span>) <span class="pl-k">=&gt;</span> <span class="pl-c1">true</span>)</span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-empty empty-cell"></td>
+    <td class="blob-code blob-code-empty empty-cell"></td>
+
+    <td class="blob-num blob-num-addition js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R74"
+        data-line-number="74"></td>
+
+    <td class="code-review blob-code blob-code-addition">
+
+      <span class="blob-code-inner">+     <span class="pl-k">val</span> <span class="pl-en">modelPts</span><span class="pl-k">:</span> <span class="pl-en">Seq</span>[<span class="pl-en">Point</span>[_3D]] <span class="pl-k">=</span> modelLandmarkViews.map(lv <span class="pl-k">=&gt;</span> lv.landmark.point)</span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1L45"
+        data-line-number="45"></td>
+
+    <td class="code-review blob-code blob-code-context ">
+
+      <span class="blob-code-inner"> </span>
+
+    </td>
+
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R75"
+        data-line-number="75"></td>
+
+    <td class="code-review blob-code blob-code-context">
+
+      <span class="blob-code-inner"> </span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-deletion js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1L46"
+        data-line-number="46"></td>
+
+    <td class="code-review blob-code blob-code-deletion ">
+
+      <span class="blob-code-inner">- <span class="pl-k">val</span> <span class="pl-en">noselessPts</span> <span class="pl-k">=</span> <span class="x x-first">getLandmarksOf(</span><span class="pl-s"><span class="pl-pds x">"</span><span class="x">noseless</span><span class="pl-pds x">"</span></span><span class="x x-last">).get.</span>map<span class="x x-first x-last">{lm</span> <span class="pl-k">=&gt;</span> <span class="x x-first x-last">lm.</span>point<span class="x x-first x-last">}</span></span>
+
+    </td>
+
+    <td class="blob-num blob-num-addition js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R76"
+        data-line-number="76"></td>
+
+    <td class="code-review blob-code blob-code-addition">
+
+      <span class="blob-code-inner">+ <span class="pl-k">val</span> <span class="pl-en">noselessPts</span> <span class="pl-k">=</span> <span class="x x-first">ui.filter(targetGroup, (</span><span class="pl-v x">lv</span><span class="x">: </span><span class="pl-en x">LandmarkView</span><span class="x">) </span><span class="pl-k x">=&gt;</span><span class="x"> </span><span class="pl-c1 x">true</span><span class="x x-last">).</span>map<span class="x x-first x-last">(lv</span> <span class="pl-k">=&gt;</span> <span class="x x-first x-last">lv.landmark.</span>point<span class="x x-first x-last">)</span></span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1L47"
+        data-line-number="47"></td>
+
+    <td class="code-review blob-code blob-code-context ">
+
+      <span class="blob-code-inner"> </span>
+
+    </td>
+
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R77"
+        data-line-number="77"></td>
+
+    <td class="code-review blob-code blob-code-context">
+
+      <span class="blob-code-inner"> </span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-deletion js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1L48"
+        data-line-number="48"></td>
+
+    <td class="code-review blob-code blob-code-deletion ">
+
+      <span class="blob-code-inner">- <span class="pl-k">val</span> <span class="pl-en">littleNoise</span> <span class="pl-k">=</span> <span class="pl-en x x-first">NDimensionalNormalDistribution</span><span class="x">(</span><span class="pl-en x">Vector</span><span class="x">(</span><span class="pl-c1 x">0</span><span class="x">,</span><span class="pl-c1 x">0</span><span class="x">,</span><span class="pl-c1 x x-last">0</span>), <span class="pl-en x x-first x-last">SquareMatrix</span>((<span class="pl-c1">0.<span class="x x-first">5f</span></span><span class="x">,</span><span class="pl-c1 x">0</span><span class="x">,</span><span class="pl-c1 x x-last">0</span>), (<span class="pl-c1">0</span><span class="x x-first">,</span><span class="pl-c1 x">0.5f</span><span class="x">,</span><span class="pl-c1 x x-last">0</span>), (<span class="pl-c1">0</span><span class="x x-first">,</span><span class="pl-c1 x">0</span><span class="x">,</span><span class="pl-c1 x x-last">0.5f</span>)))</span>
+
+    </td>
+
+    <td class="blob-num blob-num-addition js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R78"
+        data-line-number="78"></td>
+
+    <td class="code-review blob-code blob-code-addition">
+
+      <span class="blob-code-inner">+ <span class="pl-k">val</span> <span class="pl-en">littleNoise</span> <span class="pl-k">=</span> <span class="pl-en x x-first">MultivariateNormalDistribution</span><span class="x">(</span><span class="pl-en x">DenseVector</span><span class="x">(</span><span class="pl-c1 x">0.0</span><span class="x">, </span><span class="pl-c1 x">0.0</span><span class="x">, </span><span class="pl-c1 x x-last">0.0</span>), <span class="pl-en x x-first x-last">DenseMatrix</span>((<span class="pl-c1">0.<span class="x x-first">5</span></span><span class="x">, </span><span class="pl-c1 x">0.0</span><span class="x">, </span><span class="pl-c1 x x-last">0.0</span>), (<span class="pl-c1">0<span class="x x-first">.0</span></span><span class="x">, </span><span class="pl-c1 x">0.5</span><span class="x">, </span><span class="pl-c1 x x-last">0.0</span>), (<span class="pl-c1">0<span class="x x-first">.0</span></span><span class="x">, </span><span class="pl-c1 x">0.0</span><span class="x">, </span><span class="pl-c1 x x-last">0.5</span>)))</span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1L49"
+        data-line-number="49"></td>
+
+    <td class="code-review blob-code blob-code-context ">
+
+      <span class="blob-code-inner"> </span>
+
+    </td>
+
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R79"
+        data-line-number="79"></td>
+
+    <td class="code-review blob-code blob-code-context">
+
+      <span class="blob-code-inner"> </span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1L50"
+        data-line-number="50"></td>
+
+    <td class="code-review blob-code blob-code-context ">
+
+      <span class="blob-code-inner">  <span class="pl-k">val</span> <span class="pl-en">trainingData</span> <span class="pl-k">=</span> (modelPts zip noselessPts).map{ <span class="pl-k">case</span> (mPt, nPt) <span class="pl-k">=&gt;</span> </span>
+
+    </td>
+
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R80"
+        data-line-number="80"></td>
+
+    <td class="code-review blob-code blob-code-context">
+
+      <span class="blob-code-inner">  <span class="pl-k">val</span> <span class="pl-en">trainingData</span> <span class="pl-k">=</span> (modelPts zip noselessPts).map{ <span class="pl-k">case</span> (mPt, nPt) <span class="pl-k">=&gt;</span> </span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-deletion js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1L51"
+        data-line-number="51"></td>
+
+    <td class="code-review blob-code blob-code-deletion ">
+
+      <span class="blob-code-inner">-   (model.mean.findClosestPoint(mPt).id, nPt, littleNoise)</span>
+
+    </td>
+
+    <td class="blob-num blob-num-addition js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R81"
+        data-line-number="81"></td>
+
+    <td class="code-review blob-code blob-code-addition">
+
+      <span class="blob-code-inner">+   (model.mean.<span class="x x-first x-last">pointSet.</span>findClosestPoint(mPt).id, nPt, littleNoise)</span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1L52"
+        data-line-number="52"></td>
+
+    <td class="code-review blob-code blob-code-context ">
+
+      <span class="blob-code-inner">  }</span>
+
+    </td>
+
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R82"
+        data-line-number="82"></td>
+
+    <td class="code-review blob-code blob-code-context">
+
+      <span class="blob-code-inner">  }</span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1L53"
+        data-line-number="53"></td>
+
+    <td class="code-review blob-code blob-code-context ">
+
+      <span class="blob-code-inner"> </span>
+
+    </td>
+
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R83"
+        data-line-number="83"></td>
+
+    <td class="code-review blob-code blob-code-context">
+
+      <span class="blob-code-inner"> </span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1L54"
+        data-line-number="54"></td>
+
+    <td class="code-review blob-code blob-code-context ">
+
+      <span class="blob-code-inner">  <span class="pl-k">val</span> <span class="pl-en">posterior</span> <span class="pl-k">=</span> model.posterior(trainingData.toIndexedSeq)</span>
+
+    </td>
+
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R84"
+        data-line-number="84"></td>
+
+    <td class="code-review blob-code blob-code-context">
+
+      <span class="blob-code-inner">  <span class="pl-k">val</span> <span class="pl-en">posterior</span> <span class="pl-k">=</span> model.posterior(trainingData.toIndexedSeq)</span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-deletion js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1L55"
+        data-line-number="55"></td>
+
+    <td class="code-review blob-code blob-code-deletion ">
+
+      <span class="blob-code-inner">- show(posterior, <span class="pl-s"><span class="pl-pds">&quot;</span>posterior<span class="pl-pds">&quot;</span></span>)</span>
+
+    </td>
+
+    <td class="blob-num blob-num-addition js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R85"
+        data-line-number="85"></td>
+
+    <td class="code-review blob-code blob-code-addition">
+
+      <span class="blob-code-inner">+ <span class="pl-k">val</span> <span class="pl-en">posteriorGroup</span> <span class="pl-k">=</span> ui.createGroup(<span class="pl-s"><span class="pl-pds">&quot;</span>posterior<span class="pl-pds">&quot;</span></span>)</span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-empty empty-cell"></td>
+    <td class="blob-code blob-code-empty empty-cell"></td>
+
+    <td class="blob-num blob-num-addition js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R86"
+        data-line-number="86"></td>
+
+    <td class="code-review blob-code blob-code-addition">
+
+      <span class="blob-code-inner">+     ui.show(posteriorGroup, posterior, <span class="pl-s"><span class="pl-pds">&quot;</span>posterior<span class="pl-pds">&quot;</span></span>)</span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1L56"
+        data-line-number="56"></td>
+
+    <td class="code-review blob-code blob-code-context ">
+
+      <span class="blob-code-inner"> </span>
+
+    </td>
+
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R87"
+        data-line-number="87"></td>
+
+    <td class="code-review blob-code blob-code-context">
+
+      <span class="blob-code-inner"> </span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1L57"
+        data-line-number="57"></td>
+
+    <td class="code-review blob-code blob-code-context ">
+
+      <span class="blob-code-inner">  <span class="pl-k">val</span> <span class="pl-en">modelLMs</span> <span class="pl-k">=</span> <span class="pl-en">LandmarkIO</span>.readLandmarksJson[_3D](<span class="pl-k">new</span> <span class="pl-en">File</span>(<span class="pl-s"><span class="pl-pds">&quot;</span>datasets/modelLandmarks.json<span class="pl-pds">&quot;</span></span>)).get</span>
+
+    </td>
+
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R88"
+        data-line-number="88"></td>
+
+    <td class="code-review blob-code blob-code-context">
+
+      <span class="blob-code-inner">  <span class="pl-k">val</span> <span class="pl-en">modelLMs</span> <span class="pl-k">=</span> <span class="pl-en">LandmarkIO</span>.readLandmarksJson[_3D](<span class="pl-k">new</span> <span class="pl-en">File</span>(<span class="pl-s"><span class="pl-pds">&quot;</span>datasets/modelLandmarks.json<span class="pl-pds">&quot;</span></span>)).get</span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-deletion js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1L58"
+        data-line-number="58"></td>
+
+    <td class="code-review blob-code blob-code-deletion ">
+
+      <span class="blob-code-inner">- <span class="x x-first x-last">addLandmarksTo(</span> modelLMs, <span class="pl-s"><span class="pl-pds">"</span>model<span class="pl-pds">"</span></span>)</span>
+
+    </td>
+
+    <td class="blob-num blob-num-addition js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R89"
+        data-line-number="89"></td>
+
+    <td class="code-review blob-code blob-code-addition">
+
+      <span class="blob-code-inner">+ <span class="x x-first x-last">ui.show(modelGroup,</span> modelLMs, <span class="pl-s"><span class="pl-pds">"</span>model<span class="pl-pds">"</span></span>)</span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1L59"
+        data-line-number="59"></td>
+
+    <td class="code-review blob-code blob-code-context ">
+
+      <span class="blob-code-inner"> </span>
+
+    </td>
+
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R90"
+        data-line-number="90"></td>
+
+    <td class="code-review blob-code blob-code-context">
+
+      <span class="blob-code-inner"> </span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1L60"
+        data-line-number="60"></td>
+
+    <td class="code-review blob-code blob-code-context ">
+
+      <span class="blob-code-inner">  <span class="pl-k">val</span> <span class="pl-en">noselessLMs</span> <span class="pl-k">=</span> <span class="pl-en">LandmarkIO</span>.readLandmarksJson[_3D](<span class="pl-k">new</span> <span class="pl-en">File</span>(<span class="pl-s"><span class="pl-pds">&quot;</span>datasets/noselessLandmarks.json<span class="pl-pds">&quot;</span></span>)).get</span>
+
+    </td>
+
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R91"
+        data-line-number="91"></td>
+
+    <td class="code-review blob-code blob-code-context">
+
+      <span class="blob-code-inner">  <span class="pl-k">val</span> <span class="pl-en">noselessLMs</span> <span class="pl-k">=</span> <span class="pl-en">LandmarkIO</span>.readLandmarksJson[_3D](<span class="pl-k">new</span> <span class="pl-en">File</span>(<span class="pl-s"><span class="pl-pds">&quot;</span>datasets/noselessLandmarks.json<span class="pl-pds">&quot;</span></span>)).get</span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-deletion js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1L61"
+        data-line-number="61"></td>
+
+    <td class="code-review blob-code blob-code-deletion ">
+
+      <span class="blob-code-inner">- <span class="x x-first x-last">addLandmarksTo(</span> noselessLMs, <span class="pl-s"><span class="pl-pds">"</span>noseless<span class="pl-pds">"</span></span>)</span>
+
+    </td>
+
+    <td class="blob-num blob-num-addition js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R92"
+        data-line-number="92"></td>
+
+    <td class="code-review blob-code blob-code-addition">
+
+      <span class="blob-code-inner">+ <span class="x x-first x-last">ui.show(targetGroup,</span> noselessLMs, <span class="pl-s"><span class="pl-pds">"</span>noseless<span class="pl-pds">"</span></span>)</span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1L62"
+        data-line-number="62"></td>
+
+    <td class="code-review blob-code blob-code-context ">
+
+      <span class="blob-code-inner"> </span>
+
+    </td>
+
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R93"
+        data-line-number="93"></td>
+
+    <td class="code-review blob-code blob-code-context">
+
+      <span class="blob-code-inner"> </span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-deletion js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1L63"
+        data-line-number="63"></td>
+
+    <td class="code-review blob-code blob-code-deletion ">
+
+      <span class="blob-code-inner">- <span class="pl-k">val</span> <span class="pl-en">modelLandmarks</span> <span class="pl-k">=</span> <span class="x x-first">getLandmarksOf(</span><span class="pl-s"><span class="pl-pds x">"</span><span class="x">model</span><span class="pl-pds x">"</span></span><span class="x x-last">).get</span></span>
+
+    </td>
+
+    <td class="blob-num blob-num-addition js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R94"
+        data-line-number="94"></td>
+
+    <td class="code-review blob-code blob-code-addition">
+
+      <span class="blob-code-inner">+ <span class="pl-k">val</span> <span class="pl-en">modelLandmarks</span> <span class="pl-k">=</span> <span class="x x-first">ui.filter(modelGroup, (</span><span class="pl-v x">lv</span><span class="x">: </span><span class="pl-en x">LandmarkView</span><span class="x">) </span><span class="pl-k x">=&gt;</span><span class="x"> </span><span class="pl-c1 x">true</span><span class="x x-last">)</span></span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-deletion js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1L64"
+        data-line-number="64"></td>
+
+    <td class="code-review blob-code blob-code-deletion ">
+
+      <span class="blob-code-inner">- <span class="pl-k">val</span> <span class="pl-en">noselessLandmarks</span> <span class="pl-k">=</span> <span class="x x-first">getLandmarksOf(</span><span class="pl-s"><span class="pl-pds x">"</span><span class="x">noseless</span><span class="pl-pds x">"</span></span><span class="x x-last">).get</span></span>
+
+    </td>
+
+    <td class="blob-num blob-num-addition js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R95"
+        data-line-number="95"></td>
+
+    <td class="code-review blob-code blob-code-addition">
+
+      <span class="blob-code-inner">+<span class="x x-first x-last">    </span> <span class="pl-k">val</span> <span class="pl-en">noselessLandmarks</span> <span class="pl-k">=</span> <span class="x x-first">ui.filter(targetGroup, (</span><span class="pl-v x">lv</span><span class="x">: </span><span class="pl-en x">LandmarkView</span><span class="x">) </span><span class="pl-k x">=&gt;</span><span class="x"> </span><span class="pl-c1 x">true</span><span class="x x-last">)</span></span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1L65"
+        data-line-number="65"></td>
+
+    <td class="code-review blob-code blob-code-context ">
+
+      <span class="blob-code-inner"> </span>
+
+    </td>
+
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R96"
+        data-line-number="96"></td>
+
+    <td class="code-review blob-code blob-code-context">
+
+      <span class="blob-code-inner"> </span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-deletion js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1L66"
+        data-line-number="66"></td>
+
+    <td class="code-review blob-code blob-code-deletion ">
+
+      <span class="blob-code-inner">- <span class="pl-k">val</span> <span class="pl-en x x-first x-last">trainingData</span> <span class="pl-k">=</span> (modelLandmarks zip noselessLandmarks).map{ <span class="pl-k">case</span> (mLm, nLm) <span class="pl-k">=&gt;</span> </span>
+
+    </td>
+
+    <td class="blob-num blob-num-addition js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R97"
+        data-line-number="97"></td>
+
+    <td class="code-review blob-code blob-code-addition">
+
+      <span class="blob-code-inner">+ <span class="pl-k">val</span> <span class="pl-en x x-first x-last">trainingData2</span> <span class="pl-k">=</span> (modelLandmarks zip noselessLandmarks).map{ <span class="pl-k">case</span> (mLm, nLm) <span class="pl-k">=&gt;</span> </span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-deletion js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1L67"
+        data-line-number="67"></td>
+
+    <td class="code-review blob-code blob-code-deletion ">
+
+      <span class="blob-code-inner">-   (model.mean.findClosestPoint(mLm.point).id, nLm.point, littleNoise)</span>
+
+    </td>
+
+    <td class="blob-num blob-num-addition js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R98"
+        data-line-number="98"></td>
+
+    <td class="code-review blob-code blob-code-addition">
+
+      <span class="blob-code-inner">+   (model.mean.<span class="x x-first x-last">pointSet.</span>findClosestPoint(mLm.<span class="x x-first x-last">landmark.</span>point).id, nLm<span class="x x-first x-last">.landmark</span>.point, littleNoise)</span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1L68"
+        data-line-number="68"></td>
+
+    <td class="code-review blob-code blob-code-context ">
+
+      <span class="blob-code-inner">  }</span>
+
+    </td>
+
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R99"
+        data-line-number="99"></td>
+
+    <td class="code-review blob-code blob-code-context">
+
+      <span class="blob-code-inner">  }</span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1L69"
+        data-line-number="69"></td>
+
+    <td class="code-review blob-code blob-code-context ">
+
+      <span class="blob-code-inner"> </span>
+
+    </td>
+
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R100"
+        data-line-number="100"></td>
+
+    <td class="code-review blob-code blob-code-context">
+
+      <span class="blob-code-inner"> </span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-deletion js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1L70"
+        data-line-number="70"></td>
+
+    <td class="code-review blob-code blob-code-deletion ">
+
+      <span class="blob-code-inner">- <span class="pl-k">val</span> <span class="pl-en">betterPosterior</span> <span class="pl-k">=</span> model.posterior(trainingData.toIndexedSeq)</span>
+
+    </td>
+
+    <td class="blob-num blob-num-addition js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R101"
+        data-line-number="101"></td>
+
+    <td class="code-review blob-code blob-code-addition">
+
+      <span class="blob-code-inner">+ <span class="pl-k">val</span> <span class="pl-en">betterPosterior</span> <span class="pl-k">=</span> model.posterior(trainingData2.toIndexedSeq)</span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-deletion js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1L71"
+        data-line-number="71"></td>
+
+    <td class="code-review blob-code blob-code-deletion ">
+
+      <span class="blob-code-inner">- show(betterPosterior, <span class="pl-s"><span class="pl-pds">&quot;</span>betterPosterior<span class="pl-pds">&quot;</span></span>)</span>
+
+    </td>
+
+    <td class="blob-num blob-num-addition js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R102"
+        data-line-number="102"></td>
+
+    <td class="code-review blob-code blob-code-addition">
+
+      <span class="blob-code-inner">+ <span class="pl-k">val</span> <span class="pl-en">betterPosteriorGroup</span> <span class="pl-k">=</span> ui.createGroup(<span class="pl-s"><span class="pl-pds">&quot;</span>better posterior<span class="pl-pds">&quot;</span></span>)</span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-empty empty-cell"></td>
+    <td class="blob-code blob-code-empty empty-cell"></td>
+
+    <td class="blob-num blob-num-addition js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R103"
+        data-line-number="103"></td>
+
+    <td class="code-review blob-code blob-code-addition">
+
+      <span class="blob-code-inner">+     ui.show(betterPosteriorGroup, betterPosterior, <span class="pl-s"><span class="pl-pds">&quot;</span>betterPosterior<span class="pl-pds">&quot;</span></span>)</span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1L72"
+        data-line-number="72"></td>
+
+    <td class="code-review blob-code blob-code-context ">
+
+      <span class="blob-code-inner"> </span>
+
+    </td>
+
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R104"
+        data-line-number="104"></td>
+
+    <td class="code-review blob-code blob-code-context">
+
+      <span class="blob-code-inner"> </span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-deletion js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1L73"
+        data-line-number="73"></td>
+
+    <td class="code-review blob-code blob-code-deletion ">
+
+      <span class="blob-code-inner">- <span class="pl-k">val</span> <span class="pl-en">nosePtIDs</span> <span class="pl-k">=</span> model.referenceMesh.pointIds.filter { id <span class="pl-k">=&gt;</span> </span>
+
+    </td>
+
+    <td class="blob-num blob-num-addition js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R105"
+        data-line-number="105"></td>
+
+    <td class="code-review blob-code blob-code-addition">
+
+      <span class="blob-code-inner">+ <span class="pl-k">val</span> <span class="pl-en">nosePtIDs</span> <span class="pl-k">=</span> model.referenceMesh.<span class="x x-first x-last">pointSet.</span>pointIds.filter { id <span class="pl-k">=&gt;</span> </span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-deletion js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1L74"
+        data-line-number="74"></td>
+
+    <td class="code-review blob-code blob-code-deletion ">
+
+      <span class="blob-code-inner">-   (model.referenceMesh.point(id) <span class="pl-k">-</span> model.referenceMesh.point(<span class="pl-en">PointId</span>(<span class="pl-c1">8152</span>))).norm <span class="pl-k">&lt;=</span> <span class="pl-c1">42</span></span>
+
+    </td>
+
+    <td class="blob-num blob-num-addition js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R106"
+        data-line-number="106"></td>
+
+    <td class="code-review blob-code blob-code-addition">
+
+      <span class="blob-code-inner">+   (model.referenceMesh.<span class="x x-first x-last">pointSet.</span>point(id) <span class="pl-k">-</span> model.referenceMesh<span class="x x-first x-last">.pointSet</span>.point(<span class="pl-en">PointId</span>(<span class="pl-c1">8152</span>))).norm <span class="pl-k">&lt;=</span> <span class="pl-c1">42</span></span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1L75"
+        data-line-number="75"></td>
+
+    <td class="code-review blob-code blob-code-context ">
+
+      <span class="blob-code-inner">  }</span>
+
+    </td>
+
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R107"
+        data-line-number="107"></td>
+
+    <td class="code-review blob-code blob-code-context">
+
+      <span class="blob-code-inner">  }</span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1L76"
+        data-line-number="76"></td>
+
+    <td class="code-review blob-code blob-code-context ">
+
+      <span class="blob-code-inner"> </span>
+
+    </td>
+
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R108"
+        data-line-number="108"></td>
+
+    <td class="code-review blob-code blob-code-context">
+
+      <span class="blob-code-inner"> </span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1L77"
+        data-line-number="77"></td>
+
+    <td class="code-review blob-code blob-code-context ">
+
+      <span class="blob-code-inner">  <span class="pl-k">val</span> <span class="pl-en">posteriorNoseModel</span> <span class="pl-k">=</span> betterPosterior.marginal(nosePtIDs.toIndexedSeq)</span>
+
+    </td>
+
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R109"
+        data-line-number="109"></td>
+
+    <td class="code-review blob-code blob-code-context">
+
+      <span class="blob-code-inner">  <span class="pl-k">val</span> <span class="pl-en">posteriorNoseModel</span> <span class="pl-k">=</span> betterPosterior.marginal(nosePtIDs.toIndexedSeq)</span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1L78"
+        data-line-number="78"></td>
+
+    <td class="code-review blob-code blob-code-context ">
+
+      <span class="blob-code-inner"> </span>
+
+    </td>
+
+    <td class="blob-num blob-num-context js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R110"
+        data-line-number="110"></td>
+
+    <td class="code-review blob-code blob-code-context">
+
+      <span class="blob-code-inner"> </span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-deletion js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1L79"
+        data-line-number="79"></td>
+
+    <td class="code-review blob-code blob-code-deletion ">
+
+      <span class="blob-code-inner">- show(posteriorNoseModel, <span class="pl-s"><span class="pl-pds">&quot;</span>posteriorNoseModel<span class="pl-pds">&quot;</span></span>)</span>
+
+        <span class="no-nl-marker tooltipped tooltipped-n" aria-label="No newline at end of file">
+          <svg aria-hidden="true" class="octicon octicon-no-newline" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path fill-rule="evenodd" d="M16 5v3c0 .55-.45 1-1 1h-3v2L9 8l3-3v2h2V5h2zM8 8c0 2.2-1.8 4-4 4s-4-1.8-4-4 1.8-4 4-4 4 1.8 4 4zM1.5 9.66L5.66 5.5C5.18 5.19 4.61 5 4 5 2.34 5 1 6.34 1 8c0 .61.19 1.17.5 1.66zM7 8c0-.61-.19-1.17-.5-1.66L2.34 10.5c.48.31 1.05.5 1.66.5 1.66 0 3-1.34 3-3z"/></svg>
+        </span>
+    </td>
+
+    <td class="blob-num blob-num-addition js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R111"
+        data-line-number="111"></td>
+
+    <td class="code-review blob-code blob-code-addition">
+
+      <span class="blob-code-inner">+ <span class="pl-k">val</span> <span class="pl-en">posteriorNoseGroup</span> <span class="pl-k">=</span> ui.createGroup(<span class="pl-s"><span class="pl-pds">&quot;</span>posterior nose model<span class="pl-pds">&quot;</span></span>)</span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-empty empty-cell"></td>
+    <td class="blob-code blob-code-empty empty-cell"></td>
+
+    <td class="blob-num blob-num-addition js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R112"
+        data-line-number="112"></td>
+
+    <td class="code-review blob-code blob-code-addition">
+
+      <span class="blob-code-inner">+     ui.show(posteriorNoseGroup, posteriorNoseModel, <span class="pl-s"><span class="pl-pds">&quot;</span>posteriorNoseModel<span class="pl-pds">&quot;</span></span>)</span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-empty empty-cell"></td>
+    <td class="blob-code blob-code-empty empty-cell"></td>
+
+    <td class="blob-num blob-num-addition js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R113"
+        data-line-number="113"></td>
+
+    <td class="code-review blob-code blob-code-addition">
+
+      <span class="blob-code-inner">+   </span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-empty empty-cell"></td>
+    <td class="blob-code blob-code-empty empty-cell"></td>
+
+    <td class="blob-num blob-num-addition js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R114"
+        data-line-number="114"></td>
+
+    <td class="code-review blob-code blob-code-addition">
+
+      <span class="blob-code-inner">+  }</span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-empty empty-cell"></td>
+    <td class="blob-code blob-code-empty empty-cell"></td>
+
+    <td class="blob-num blob-num-addition js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R115"
+        data-line-number="115"></td>
+
+    <td class="code-review blob-code blob-code-addition">
+
+      <span class="blob-code-inner">+}</span>
+
+        <span class="no-nl-marker tooltipped tooltipped-n" aria-label="No newline at end of file">
+          <svg aria-hidden="true" class="octicon octicon-no-newline" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path fill-rule="evenodd" d="M16 5v3c0 .55-.45 1-1 1h-3v2L9 8l3-3v2h2V5h2zM8 8c0 2.2-1.8 4-4 4s-4-1.8-4-4 1.8-4 4-4 4 1.8 4 4zM1.5 9.66L5.66 5.5C5.18 5.19 4.61 5 4 5 2.34 5 1 6.34 1 8c0 .61.19 1.17.5 1.66zM7 8c0-.61-.19-1.17-.5-1.66L2.34 10.5c.48.31 1.05.5 1.66.5 1.66 0 3-1.34 3-3z"/></svg>
+        </span>
+    </td>
+</tr>
+
+
+
+
+          </table>
+        </div>
+
+  </div>
+</div>
+
+  
+
+</div>
+
+<button type="button" class="js-toggle-all-file-notes" data-hotkey="i" style="display:none">Toggle all file notes</button>
+
+<svg aria-hidden="true" width="340px" height="84px" viewBox="0 0 340 84" version="1.1"
+  xmlns="http://www.w3.org/2000/svg"
+  xmlns:xlink="http://www.w3.org/1999/xlink"
+  class="diff-placeholder-svg position-absolute bottom-0">
+  <defs>
+    <clippath id="diff-placeholder">
+      <rect x="0" y="0" width="67.0175439" height="11.9298746" rx="2"></rect>
+      <rect x="18.9473684" y="47.7194983" width="100.701754" height="11.9298746" rx="2"></rect>
+      <rect x="0" y="71.930126" width="37.8947368" height="11.9298746" rx="2"></rect>
+      <rect x="127.017544" y="48.0703769" width="53.3333333" height="11.9298746" rx="2"></rect>
+      <rect x="187.719298" y="48.0703769" width="72.9824561" height="11.9298746" rx="2"></rect>
+      <rect x="76.8421053" y="0" width="140.350877" height="11.9298746" rx="2"></rect>
+      <rect x="17.8947368" y="23.8597491" width="140.350877" height="11.9298746" rx="2"></rect>
+      <rect x="166.315789" y="23.8597491" width="173.684211" height="11.9298746" rx="2"></rect>
+    </clippath>
+
+    <linearGradient id="animated-diff-gradient" x1="0" x2="0" y1="0" y2="1" spreadMethod="reflect">
+      <stop offset="0" stop-color="#eee"></stop>
+      <stop offset="0.2" stop-color="#eee"></stop>
+      <stop offset="0.5" stop-color="#ddd"></stop>
+      <stop offset="0.8" stop-color="#eee"></stop>
+      <stop offset="1" stop-color="#eee"></stop>
+      <animateTransform attributeName="y1" values="0%; 100%; 0" dur="1s" repeatCount="3"></animateTransform>
+      <animateTransform attributeName="y2" values="100%; 200%; 0" dur="1s" repeatCount="3"></animateTransform>
+    </linearGradient>
+  </defs>
+</svg>
+
+
+
+
+
+
+
+
+    <tr>
+    <td class="blob-num blob-num-empty empty-cell"></td>
+    <td class="blob-code blob-code-empty empty-cell"></td>
+
+    <td class="blob-num blob-num-addition js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R112"
+        data-line-number="112"></td>
+
+    <td class="code-review blob-code blob-code-addition">
+
+      <span class="blob-code-inner">+    	ui.show(posteriorNoseGroup, posteriorNoseModel, <span class="pl-s"><span class="pl-pds">&quot;</span>posteriorNoseModel<span class="pl-pds">&quot;</span></span>)</span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-empty empty-cell"></td>
+    <td class="blob-code blob-code-empty empty-cell"></td>
+
+    <td class="blob-num blob-num-addition js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R113"
+        data-line-number="113"></td>
+
+    <td class="code-review blob-code blob-code-addition">
+
+      <span class="blob-code-inner">+	  </span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-empty empty-cell"></td>
+    <td class="blob-code blob-code-empty empty-cell"></td>
+
+    <td class="blob-num blob-num-addition js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R114"
+        data-line-number="114"></td>
+
+    <td class="code-review blob-code blob-code-addition">
+
+      <span class="blob-code-inner">+  }</span>
+
+    </td>
+</tr>
+
+
+
+    <tr>
+    <td class="blob-num blob-num-empty empty-cell"></td>
+    <td class="blob-code blob-code-empty empty-cell"></td>
+
+    <td class="blob-num blob-num-addition js-linkable-line-number"
+        id="diff-052accc69610e0515fc6a3107270d1b1R115"
+        data-line-number="115"></td>
+
+    <td class="code-review blob-code blob-code-addition">
+
+      <span class="blob-code-inner">+}</span>
+
+        <span class="no-nl-marker tooltipped tooltipped-n" aria-label="No newline at end of file">
+          <svg aria-hidden="true" class="octicon octicon-no-newline" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path fill-rule="evenodd" d="M16 5v3c0 .55-.45 1-1 1h-3v2L9 8l3-3v2h2V5h2zM8 8c0 2.2-1.8 4-4 4s-4-1.8-4-4 1.8-4 4-4 4 1.8 4 4zM1.5 9.66L5.66 5.5C5.18 5.19 4.61 5 4 5 2.34 5 1 6.34 1 8c0 .61.19 1.17.5 1.66zM7 8c0-.61-.19-1.17-.5-1.66L2.34 10.5c.48.31 1.05.5 1.66.5 1.66 0 3-1.34 3-3z"/></svg>
+        </span>
+    </td>
+</tr>
+
+
+
+
+          </table>
+        </div>
+
+  </div>
+</div>
+
+  
+
+</div>
+
+<button type="button" class="js-toggle-all-file-notes" data-hotkey="i" style="display:none">Toggle all file notes</button>
+
+<svg aria-hidden="true" width="340px" height="84px" viewBox="0 0 340 84" version="1.1"
+  xmlns="http://www.w3.org/2000/svg"
+  xmlns:xlink="http://www.w3.org/1999/xlink"
+  class="diff-placeholder-svg position-absolute bottom-0">
+  <defs>
+    <clippath id="diff-placeholder">
+      <rect x="0" y="0" width="67.0175439" height="11.9298746" rx="2"></rect>
+      <rect x="18.9473684" y="47.7194983" width="100.701754" height="11.9298746" rx="2"></rect>
+      <rect x="0" y="71.930126" width="37.8947368" height="11.9298746" rx="2"></rect>
+      <rect x="127.017544" y="48.0703769" width="53.3333333" height="11.9298746" rx="2"></rect>
+      <rect x="187.719298" y="48.0703769" width="72.9824561" height="11.9298746" rx="2"></rect>
+      <rect x="76.8421053" y="0" width="140.350877" height="11.9298746" rx="2"></rect>
+      <rect x="17.8947368" y="23.8597491" width="140.350877" height="11.9298746" rx="2"></rect>
+      <rect x="166.315789" y="23.8597491" width="173.684211" height="11.9298746" rx="2"></rect>
+    </clippath>
+
+    <linearGradient id="animated-diff-gradient" x1="0" x2="0" y1="0" y2="1" spreadMethod="reflect">
+      <stop offset="0" stop-color="#eee"></stop>
+      <stop offset="0.2" stop-color="#eee"></stop>
+      <stop offset="0.5" stop-color="#ddd"></stop>
+      <stop offset="0.8" stop-color="#eee"></stop>
+      <stop offset="1" stop-color="#eee"></stop>
+      <animateTransform attributeName="y1" values="0%; 100%; 0" dur="1s" repeatCount="3"></animateTransform>
+      <animateTransform attributeName="y2" values="100%; 200%; 0" dur="1s" repeatCount="3"></animateTransform>
+    </linearGradient>
+  </defs>
+</svg>
+
+
+
+  </body>
+</html>
+
