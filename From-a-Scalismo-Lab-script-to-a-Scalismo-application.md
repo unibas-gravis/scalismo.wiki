@@ -39,7 +39,6 @@ We will see how to tackle both of these points in the rest of the document.
 To do so, let us adapt the following script code, that is simply the entirety of the executed code when following the [tutorial in Scalismo Lab: shape completion using Gaussian Process regression (full track)](https://www.futurelearn.com/courses/statistical-shape-modelling/1/steps/55128) (for the details of what the different code parts mean/do, please refer to the tutorial):
 
 ```scala
-
 val noseless = MeshIO.readMesh(new File("datasets/noseless.stl")).get
 show(noseless,"noseless")
 
@@ -111,6 +110,7 @@ val nosePtIDs = model.referenceMesh.pointIds.filter { id =>
 
 val posteriorNoseModel = betterPosterior.marginal(nosePtIDs.toIndexedSeq)
 show(posteriorNoseModel, "posteriorNoseModel")
+
 ```
 
 When turned into a standalone application, this code now  looks like this: 
@@ -175,5 +175,3 @@ Note that this document does not cover all breaking API changes between v0.10 an
   - [for Scalismo v0.10.0](http://unibas-gravis.github.io/scalismo/0.10/api/index.html#scalismo.package)
 
 * Post your question on the [Scalismo Google Group](https://groups.google.com/forum/#!forum/scalismo)
-
- <iframe src="http://www.w3schools.com"></iframe> 
