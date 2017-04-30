@@ -18,19 +18,17 @@ name := "scalismo-quickstart"
 
 scalaVersion  := "2.11.7"
 
-resolvers ++= Seq(
-          "shapemodelling unibas" at "http://shapemodelling.cs.unibas.ch/repository/public"
-          )
+resolvers += Resolver.bintrayRepo("unibas-gravis", "maven")
 
 libraryDependencies ++=
   Seq( 
-            "ch.unibas.cs.gravis" %% "scalismo" % "0.14.+",
-            "ch.unibas.cs.gravis" % "scalismo-native-all" % "3.0.+",
-            "ch.unibas.cs.gravis" %% "scalismo-ui" % "0.10.+"
+            "ch.unibas.cs.gravis" %% "scalismo" % "0.15.0",
+            "ch.unibas.cs.gravis" % "scalismo-native-all" % "4.0.0",
+            "ch.unibas.cs.gravis" %% "scalismo-ui" % "0.11.0"
   )
 ```
 
-Note that Scalismo works best together with a GUI toolkit, scalismo-ui (which is currently not open source), which allows you to quickly visualize shapes and shape models. 
+Note that Scalismo works best together with a GUI toolkit, [Scalismo-ui](https://github.com/unibas-gravis/scalismo-ui), which allows you to quickly visualize shapes and shape models. 
 
 Running ```sbt``` in this folder will setup the scalismo project as well as the graphical environment (called scalismo-ui).
 
