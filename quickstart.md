@@ -146,8 +146,8 @@ The evaluationSampler indicates where the metric will be evaluated to define the
 Scalismo's registration method requires that its input are continuous, scalar-valued images. To perform mesh to mesh registration, we therefore need to change the representation of our meshes to an implicit representation using distance images. 
 ```scala
 import scalismo.mesh.Mesh
-val fixedImage = Mesh.meshToDistanceImage(referenceMesh)
-val movingImage = Mesh.meshToDistanceImage(targetMesh)
+val fixedImage = referenceMesh.operations.toDistanceImage
+val movingImage = targetMesh.operations.toDistanceImage
 ```
 
 Note that these functions are lazy, and the distance values will only be computed for the points that will be evaluated. Hence, if we compute the metric values only on the 1000 points given by the evaluationSampler above, these values will be only evaluted for these 1000 points.
@@ -160,7 +160,7 @@ Before running the registration, we change the iterator such that when we run it
 ```scala
 val resultIterator = for ((it, itnum) <- regIterator.zipWithIndex) yield {
   println(s"object value in iteration $itnum is ${it.optimizerState.value}")
-  modelView.shapeTransformationView.coefficients = it.registrationResult.parameters
+  modelView.shapeModelTransformationView.shapeTransformationView.coefficients = it.registrationResult.parameters
   it.registrationResult
 }
 ```
