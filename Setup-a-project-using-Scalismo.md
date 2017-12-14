@@ -22,9 +22,9 @@ resolvers += Resolver.bintrayRepo("unibas-gravis", "maven")
 
 libraryDependencies ++=
   Seq( 
-            "ch.unibas.cs.gravis" %% "scalismo" % "0.15.2",
+            "ch.unibas.cs.gravis" %% "scalismo" % "0.16.0",
             "ch.unibas.cs.gravis" % "scalismo-native-all" % "4.0.0",
-            "ch.unibas.cs.gravis" %% "scalismo-ui" % "0.11.1"
+            "ch.unibas.cs.gravis" %% "scalismo-ui" % "0.12.0"
   )
 ```
 
