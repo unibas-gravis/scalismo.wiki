@@ -1,193 +1,280 @@
 
-## Outline
+# Quickstart:
 
-In this quickstart guide, we will guide you through the task of creating shape models using Gaussian processes, and to fit this model to a mesh using scalismo's registration framework. 
+In this document, we will guide you through the task of creating shape models using Gaussian processes,
+and to fit this model to a mesh using Scalismo's registration framework.
 
-In the following, we assume that you successfully [set up](https://github.com/unibas-gravis/scalismo/wiki/Setup-a-project-using-Scalismo) a project making use of Scalismo.
+In the following, we assume that you successfully [setup](https://github.com/unibas-gravis/scalismo/wiki/Setup-a-project-using-Scalismo) a project making use of Scalismo.
 
-In case you started your own sbt project from scratch (and did not use the seed project), please download and extract the example data [here](http://shapemodelling.cs.unibas.ch/data/face-data.zip).
+In case you started your own sbt project from scratch (and did not start from the [tutorial project](https://github.com/unibas-gravis/scalismo-tutorial)), 
+please download and extract the example data [here](http://shapemodelling.cs.unibas.ch/data/face-data.zip).
 
-## How to run the code below 
 
-The example code below can be run in two ways:
 
-* To run in the REPL: type ```console``` in the sbt prompt and copy paste the bits of code below into the REPL
+## Initializing the system
+At the beginning of every program that is using Scalismo, you will need to do two things:
 
-* To run in a standalone application: copy the bits of code below into a file similar to [this example](https://github.com/unibas-gravis/activator-scalismo-seed/blob/master/src/main/scala/com/example/ExampleApp.scala).
+1. Initialize the system and load all the system's native libraries that are used by scalismo
+2. Choose a source of randomness for Scalismo. This can either be done using a default source or by defining an implicit 
+value with a (seeded) random source. The latter is especially useful when reproducible results should be obtained, 
+such as when you are debugging your program.  
 
-## Preparing the environment
+The following code shows how Scalismo can be initialized: 
+```scala
+scalismo.initialize()
+import scalismo.utils.Random.implicits._ // this uses the default random source 
+//implicit val rng = Random(seed = 1024L) // used to provide a seeded source of randomness     
+```
 
-We start by importing the most common packages that we will always need when working with Scalismo
-
+To get it out of the way, we will import the classes that we need throughout this introductory example. The other inputs will 
+be made when needed.
 ```scala
 import scalismo.common._
 import scalismo.geometry._
-```
-(We will do the import of more specific packages later to make it more clear to which package an object or function belongs).
-
-Scalismo internally depends on [HDF5](http://www.hdfgroup.org/) and [VTK](http://www.vtk.org), which are native (non-jvm) libraries. In order to load these libraries properly, we need to call
-```scala
-scalismo.initialize()
-```
-as a first command. 
-
-Now we are ready to start up the visualization tool.
-```scala
-import scalismo.ui.api.ScalismoUI
-val ui = ScalismoUI()
+import breeze.linalg.DenseVector
 ```
 
 ## Loading and visualizing a mesh
 
-First, we show how to build a Gaussian process shape model. 
-As a first step, we load a mesh from file
-```scala
-import scalismo.io._
-import java.io.File
+We start by loading and visualizing the reference mesh, which we will later use as the
+domain for our Gaussian Process model. To load and visualize the mesh, we need a few
+more imports:
 
-val referenceMesh = MeshIO.readMesh(new File("data/facemesh.stl")).get
+```scala
+import java.io.File
+import scalismo.io.MeshIO 
+import scalismo.ui.api.ScalismoUI
+import java.awt.Color
 ```
 
-The get function at the end of the line is there because ```readMesh``` could fail. By calling get, we indicate that we are not interested in handling possible errors and just want retrieve the result. If the result is not available, an exception is thrown.
+First we load a mesh from a file. 
+```scala
+val referenceMesh = MeshIO.readMesh(new File("datasets/quickstart/facemesh.stl")).get
+```
+The get function at the end of the line is there because readMesh could fail.
+By calling get, we indicate that we are not interested in handling possible errors and just want retrieve the result. If the result is not available, an exception is thrown.
+(The function .get should only be used in research code, where error handling is 
+not of big importance. In more serious software project, proper error handling should be done.)
+
+Scalismo was designed to make it simple to visualize objects. Visualization is provided by
+```ScalismoUI```. To start ScalismoUI, we write
+```scala
+val ui = ScalismoUI()
+```
+We also create a group in the ui. A group groups together different views of the same object.
+```scala
+val modelGroup = ui.createGroup("model")
+```
 
 To visualize the mesh that we just loaded we call
 ```scala
-ui.show(referenceMesh, "referenceMesh")
+val refMeshView = ui.show(modelGroup, referenceMesh, "referenceMesh")
 ```
-The second argument is the name of the object that is created in the graphical user interface. 
+This adds the surface mesh to the created group "modelGroup" under the name "referenceMesh" and visualizes
+the mesh. Every call to show return a "view" object, which lets us control the visualization
+properties of the object. This object allows us, for example to change its color
+```scala
+refMeshView.color = Color.RED
+```
+or its opacity
+```scala
+refMeshView.opacity = 0.5
+```
+*You can also change the visualization properties of this object by selecting the object in the scene tree of the gui. To remove or make an object invisible, right click on an object in the scene tree.*
 
-*You can change the visualization properties of this object by selecting the object in the scene tree of the gui. To remove or make an object invisible, right click on an object in the scene tree.*
+To remove the mesh again from the scene we call
+```scala
+refMeshView.remove
+```
 
 ## Building a Gaussian process shape model
-Now we are ready to build a gaussian process model. We create a new Gaussian process that models 3D vector fields. We define the mean of the Gaussian process to be the zero vector field in 3D. As a covariance function we use a Gaussian kernel and choose to treat the x,y,z component of the vector field to be uncorrelated.
+
+Now we are ready to build a Gaussian Process model.
+We create a new Gaussian process that models 3D vector fields. 
+Let's start, however, with the necessary imports
 
 ```scala
-import scalismo.statisticalmodel._
 import scalismo.kernels._
+import scalismo.statisticalmodel._
+import scalismo.numerics._
+```
+We define the mean of the Gaussian process to be the zero vector field in 3D.
+As a covariance function we use a Gaussian kernel and choose to treat the x,y,z component
+of the vector field to be uncorrelated. This last property is achieved by using a ```DiagonalKernel```.
 
+```scala
 val mean = VectorField(RealSpace[_3D], (_ : Point[_3D]) => Vector.zeros[_3D])
 val kernel = DiagonalKernel[_3D](GaussianKernel(sigma = 40) * 50.0, outputDim = 3)
 val gp = GaussianProcess(mean, kernel)
 ```
 
-Before we can use the Gaussian process for modelling shapes, we need to perform a low-rank approximation to obtain a parametric, tractable definition.
-Here, we approximate the first 200 dimensions (basis function). The approximation uses a finite sample of points on the mesh to approximate the basis function. Which points are used is determined by the sampler we provide. Here we choose to sample arbitrary points of the mesh. 
-```scala
-import scalismo.numerics._
+Before we can use the Gaussian process for modelling shapes, we need to perform a low-rank
+approximation to obtain a parametric, tractable definition. Here, we approximate
+the first 200 dimensions (basis function). The approximation uses a finite sample of
+points on the mesh to approximate the basis function. Which points are used is determined
+by the sampler we provide. Here we choose to sample arbitrary points of the mesh.
 
-val sampler = RandomMeshSampler3D(
+```scala
+val sampler = UniformMeshSampler3D(
     referenceMesh, 
-    numberOfPoints = 500, 
-    seed = 42)
+    numberOfPoints = 300)
 
 val lowRankGP = LowRankGaussianProcess.approximateGP(
     gp, 
     sampler, 
-    numBasisFunctions = 200)
+    numBasisFunctions = 100)
 ```
 
-We can sample random function (i.e. vector fields) from the resulting 
-```randomFun``` by calling
+We can sample random function (i.e. vector fields) from the resulting
+randomFun by calling
 
 ```scala
 val randomFun = lowRankGP.sample
 ```
 
-```randomFun``` is a proper function, which we can evaluate on any point in 3D. For example, we can call
+randomFun is a proper function, which we can evaluate on any point in 3D.
+For example, we can call
 
 ```scala
-val aRandomValue = randomFun(Point(7.0f, 15.0f, 1.0f))
-``` 
-to evaluate it at the point (7, 15, 1). Note that we represent all the coordinate values by Floats (and therefore we need the suffix f in the definition of points).
+val aRandomValue = randomFun(Point(7.0, 15.0, 1.0))
+```
 
-The resulting Gaussian process can now be used to define a shape model, by applying it to all the points of the reference mesh. 
+to evaluate it at the point (7, 15, 1). The resulting Gaussian process can now be used to define a shape model. This is 
+ achieved by applying it to all the points of the reference mesh as follows:
+ 
 ```scala
 val shapeModel = StatisticalMeshModel(referenceMesh, lowRankGP)
 ```
-To get a feeling of the shape variations that this model represent, it is best to visualize it in the graphical user interface by calling 
-
+As we see here, a shape model is simply the combination of a referenceMesh with a Gaussian proces.
+This is also used in ScalismoUi to visualize Gaussian process models. This view is also reflected
+in the ui. When we show a model using
 ```scala
-val modelGroup = ui.createGroup("modelGroup")
-val modelView = ui.show(modelGroup, shapeModel, "faceModel")
+val ssmView = ui.show(modelGroup, shapeModel, "SSM")
 ```
-*To visualize the shape variations, click on the instance object of the face model in the scene tree. You can sample random functions by clicking the random button, or explore the shape space more efficiently by changing the sliders. (You may want to hide or delete the reference mesh that you visualized in the previous step. To delete the object, simple select the object and delete it.)*
+we see that in the scene tree the reference mesh and a GP object are added.
+To visualize the shape variations, we can now manipulate the coefficients of the
+gp. In the ui, click on the gp object that is now
+shown in the scene tree. You can sample random functions by clicking the random button,
+or explore the shape space more efficiently by changing the sliders.
+
+
 
 ## Registration
-We can now use this model to perform a registration of a target mesh. First, we load the target mesh and display it.
-```scala
-val targetMesh = MeshIO.readMesh(new File("data/face-2.stl")).get
-val meshView = ui.show(targetMesh, "targetMesh")
-meshView.color = java.awt.Color.PINK
-```
-
-*To visualize a registration, it is best to change the perspective in the graphical user interface to "orthogonal slices". You can find this functionality in the "tools" menu.*
-
-The first step in performing a registration is to set up the Registration configuration:
+We can now use this model to perform a registration of a target mesh. We start by importing the necessary classes and 
+by loading the target mesh and display it.
 
 ```scala
 import scalismo.registration._
-
-val evaluationSampler = RandomMeshSampler3D(
-    referenceMesh,
-    numberOfPoints = 1000,
-    seed = 42
-)
-
-val regConfig = RegistrationConfiguration(
-  optimizer = GradientDescentOptimizer(numIterations = 50, stepLength = 0.1),
-  metric = MeanSquaresMetric(evaluationSampler),
-  transformationSpace = GaussianProcessTransformationSpace(lowRankGP),
-  regularizationWeight = 1e-8,
-  regularizer = L2Regularizer
-)
-```
-The evaluationSampler indicates where the metric will be evaluated to define the goodness of the model fit. In this case we choose a randomMeshSampler, which returns uniformely sampled points of the mesh. Combining this sampling strategy with a GradientDescentOptimizer corresponds to performing stochastic gradient descent optimization. As admissible transformations for the registration, we choose the transformations represented by our ```lowRankGP```.
-
-Scalismo's registration method requires that its input are continuous, scalar-valued images. To perform mesh to mesh registration, we therefore need to change the representation of our meshes to an implicit representation using distance images. 
-```scala
-import scalismo.mesh.Mesh
-val fixedImage = referenceMesh.operations.toDistanceImage
-val movingImage = targetMesh.operations.toDistanceImage
 ```
 
-Note that these functions are lazy, and the distance values will only be computed for the points that will be evaluated. Hence, if we compute the metric values only on the 1000 points given by the evaluationSampler above, these values will be only evaluted for these 1000 points.
-
-The actual registration is an iterative procedure. By calling the registration, we get an iterator which we can use to run the registration.
 ```scala
-val regIterator = Registration.iterations(regConfig)(fixedImage, movingImage)
+val targetGroup = ui.createGroup("target")
+val targetMesh = MeshIO.readMesh(new File("datasets/quickstart/face-2.stl")).get
+val targetMeshView = ui.show(targetGroup, targetMesh, "targetMesh")
 ```
-Before running the registration, we change the iterator such that when we run it will print the current objective value, and updates the face model according to the current registration state. 
+
+*To visualize a registration, it is best to change the perspective in the graphical user interface to "orthogonal slices". You can find this functionality in the "View -> Perspective" menu.*
+
+To define a registration, we need to define four things:
+1. a `transformation space` that models the possible transformations of the reference surface (or the ambient space)
+2. a `metric` to measure the distance between the model an the target surface. 
+3. a `regularizer`, which penalizes unlikely transformations
+4. an `optimizer` 
+
+For non-rigid registration we usually model the possible transformations using a Gaussian process. We use the Gaussian process that
+we have defined above to define the trasnformation space.  
 ```scala
-val resultIterator = for ((it, itnum) <- regIterator.zipWithIndex) yield {
-  println(s"object value in iteration $itnum is ${it.optimizerState.value}")
-  modelView.shapeModelTransformationView.shapeTransformationView.coefficients = it.registrationResult.parameters
-  it.registrationResult
+ val transformationSpace = GaussianProcessTransformationSpace(lowRankGP)
+```
+
+As a metric, we use a simple mean squares metric. Currently, all metrics that are available in scalismo are implemented as 
+image to image metrics. These can, however, easily be used for surface registration by representing the surface as  a distance image. 
+In addition to the images, the metric also needs to know the possible transformations (as modelled by the transformation space) and 
+a sampler. The sampler determines the points where the metric is evaluated. In our case we choose uniformely sampled points on the
+reference mesh. 
+```scala
+    val fixedImage = referenceMesh.operations.toDistanceImage
+    val movingImage = targetMesh.operations.toDistanceImage
+    val sampler = UniformMeshSampler3D(referenceMesh, numberOfPoints = 1000)
+    val metric = MeanSquaresMetric(fixedImage, movingImage, transformationSpace, sampler)
+```
+
+As an optimizer, we choose an LBFGS Optimizer
+```scala
+val optimizer = LBFGSOptimizer(maxNumberOfIterations = 100)
+```
+and for regularization we choose to penalize the L2 norm using the `L2Regularizer`:
+```scala
+val regularizer = L2Regularizer(transformationSpace)
+``` 
+
+We are now ready to define Scalismo's registration object.
+```scala
+ val registration = Registration(metric, regularizer, regularizationWeight = 0.1, optimizer)
+ 
+```
+
+Registration is an iterative process. Consequently, we work with the registration using an iterator. We obtain an iterator by 
+calling the `iterator` method, where we also provide a starting position for the iteration (which is in this case the zero vector):
+```scala
+ val initialParameters = DenseVector.zeros[Double](lowRankGP.rank)
+ val registrationIterator = registration.iterator(initialParameters)
+```
+
+Before running the registration, we change the iterator such that it prints in each iteration to current objective value, 
+and updates the visualization. This lets us visually inspect the progress of the registration procedure.
+
+```scala
+val visualizingRegistrationIterator = for ((it, itnum) <- registrationIterator.zipWithIndex) yield {
+  println(s"object value in iteration $itnum is ${it.value}")
+  ssmView.shapeModelTransformationView.shapeTransformationView.coefficients = it.parameters
+  it
 }
 ```
 
-The actual registration is executed, once we "consume" the last element of the iteration. This can, for example, be achieved like this:
+Note that the above code does not yet run the registration. It simply returns a new iterator, which augments
+the original iteration with visualization. The actual registration is executed once we "consume" the iterator. 
+This can, for example be achieved by converting it to a sequence. The resulting sequence holds all the intermediate 
+states of the registration. We are usually only interested in the last one:
+
 ```scala
-val registrationTransform = resultIterator.toSeq.last
+val registrationResult = visualizingRegistrationIterator.toSeq.last
 ```
 
-You should see in the graphical user interface, how the face mesh slowly adapts to the shape of the target mesh. 
+You should see in the graphical user interface, how the face mesh slowly adapts to the shape of the target mesh.
 
-### Working with the registration result
-The ```registrationTransform``` will result in a surface that approximates the target surface, by choosing the best representation in the model. 
-Sometimes, we rather want to have an exact representation of the target mesh.This can be achieved by defining a projection function, which projects each point onto its closest point on the target. 
+The final mesh representation can be obtained by obtaining the transform corresponding to the parameters and to 
+warp the reference mesh with this tranform:
 ```scala
+    val registrationTransformation = transformationSpace.transformForParameters(registrationResult.parameters)
+    val fittedMesh = referenceMesh.transform(registrationTransformation)
+```
+
+
+## Working with the registration result
+
+The fittedMesh that we obtained above is a surface that approximates the target surface.  It corresponds to the best representation of the target in the model. For most tasks, this approximation is sufficient. 
+However, sometimes, we need an exact representation of the target mesh. This can be achieved by defining a projection function, which projects each point onto its closest point on the target.
+
+```scala
+val targetMeshOperations = targetMesh.operations
 val projection = (pt : Point[_3D]) => {
-  targetMesh.pointSet.findClosestPoint(pt).point
+  targetMeshOperations.closestPointOnSurface(pt).point
 }
 ```
+Composing the result of the registration with this projection, will give us a mapping that identifies for each point of the reference mesh the corresponding point of the target mesh.
 
-Composing the result of the registration with this projection, will give us a mapping that identifies for each point of the reference mesh the corresponding point of the target mesh. 
 ```scala
-val finalTransform = registrationTransform.andThen(projection)
+val finalTransformation = registrationTransformation.andThen(projection)
 ```
 
-To check this last point, we warp the reference mesh with the ```finalTransform``` and display it in the ui. You will observe that the target mesh coincides with the new result.
+To check this last point, we warp the reference mesh with the finalTransform and visualize it. Note that the projected target now coincides with the target mesh.
+
 ```scala
-val regResult = referenceMesh.transform(finalTransform)
-ui.show(regResult, "projection")
+vaö projectedMesh = referenceMesh.transform(finalTransformation)
+val resultGroup = ui.createGroup("result")
+val projectionView = ui.show(resultGroup, projectedMesh, "projection")
 ```
+
+
+
