@@ -290,58 +290,57 @@ collects all relevant parameters:
 We put all the registration code into a function, which takes (among others) the registration parameters as an argument.
 ```scala
 
-    def doRegistration(
-            lowRankGP : LowRankGaussianProcess[_3D, Vector[_3D]],
-            referenceMesh : TriangleMesh[_3D],
-            targetmesh : TriangleMesh[_3D],
-            registrationParameters : RegistrationParameters,
-            initialCoefficients : DenseVector[Double]
-        ) : DenseVector[Double] =
-    {
-        val transformationSpace = GaussianProcessTransformationSpace(lowRankGP)
-        val fixedImage = referenceMesh.operations.toDistanceImage
-        val movingImage = targetMesh.operations.toDistanceImage
-        val sampler = UniformMeshSampler3D(
-            referenceMesh,
-            registrationParameters.numberOfSampledPoints
-            )
-        val metric = MeanSquaresMetric(
-            fixedImage,
-            movingImage,
-            transformationSpace,
-            sampler
-            )
-        val optimizer = LBFGSOptimizer(registrationParameters.numberOfIterations)
-        val regularizer = L2Regularizer(transformationSpace)
-        val registration = Registration(
-            metric,
-            regularizer,
-            registrationParameters.regularizationWeight,
-            optimizer
-            )
-        val registrationIterator = registration.iterator(initialCoefficients)
-        val visualizingRegistrationIterator = for ((it, itnum) <- registrationIterator.zipWithIndex) yield {
-              println(s"object value in iteration $itnum is ${it.value}")
-              ssmView.shapeModelTransformationView.shapeTransformationView.coefficients = it.parameters
-              it
-        }
-        val registrationResult = visualizingRegistrationIterator.toSeq.last
-        registrationResult.parameters
+def doRegistration(
+        lowRankGP : LowRankGaussianProcess[_3D, Vector[_3D]],
+        referenceMesh : TriangleMesh[_3D],
+        targetmesh : TriangleMesh[_3D],
+        registrationParameters : RegistrationParameters,
+        initialCoefficients : DenseVector[Double]
+    ) : DenseVector[Double] =
+{
+    val transformationSpace = GaussianProcessTransformationSpace(lowRankGP)
+    val fixedImage = referenceMesh.operations.toDistanceImage
+    val movingImage = targetMesh.operations.toDistanceImage
+    val sampler = UniformMeshSampler3D(
+        referenceMesh,
+        registrationParameters.numberOfSampledPoints
+        )
+    val metric = MeanSquaresMetric(
+        fixedImage,
+        movingImage,
+        transformationSpace,
+        sampler
+        )
+    val optimizer = LBFGSOptimizer(registrationParameters.numberOfIterations)
+    val regularizer = L2Regularizer(transformationSpace)
+    val registration = Registration(
+        metric,
+        regularizer,
+        registrationParameters.regularizationWeight,
+        optimizer
+        )
+    val registrationIterator = registration.iterator(initialCoefficients)
+    val visualizingRegistrationIterator = for ((it, itnum) <- registrationIterator.zipWithIndex) yield {
+          println(s"object value in iteration $itnum is ${it.value}")
+          ssmView.shapeModelTransformationView.shapeTransformationView.coefficients = it.parameters
+          it
     }
+    val registrationResult = visualizingRegistrationIterator.toSeq.last
+    registrationResult.parameters
+}
 ```
 Finally, we define the parameters and run the registration. Note that when we decrease the
 regularization weight, we typically need to sample less points from the surface.
 
 ```scala
-    val registrationParameters = Seq(
-        RegistrationParameters(regularizationWeight = 1e-1, numberOfIterations = 20, numberOfSampledPoints = 1000),
-        RegistrationParameters(regularizationWeight = 1e-2, numberOfIterations = 30, numberOfSampledPoints = 1000),
-        RegistrationParameters(regularizationWeight = 1e-4, numberOfIterations = 50, numberOfSampledPoints = 2000),
-        RegistrationParameters(regularizationWeight = 1e-6, numberOfIterations = 50, numberOfSampledPoints = 4000)
-    )
+val registrationParameters = Seq(
+    RegistrationParameters(regularizationWeight = 1e-1, numberOfIterations = 20, numberOfSampledPoints = 1000),
+    RegistrationParameters(regularizationWeight = 1e-2, numberOfIterations = 30, numberOfSampledPoints = 1000),    
+    RegistrationParameters(regularizationWeight = 1e-4, numberOfIterations = 50, numberOfSampledPoints = 2000),
+    RegistrationParameters(regularizationWeight = 1e-6, numberOfIterations = 50, numberOfSampledPoints = 4000))
 
-    val finalCoefficients = registrationParameters.foldLeft(initialCoefficients)((modelCoefficients, regParameters) =>
-            doRegistration(lowRankGP, referenceMesh, targetMesh, regParameters, modelCoefficients))
+val finalCoefficients = registrationParameters.foldLeft(initialCoefficients)((modelCoefficients, regParameters) =>
+         doRegistration(lowRankGP, referenceMesh, targetMesh, regParameters, modelCoefficients))
 ```
 From this point we use the procedure described above to work with the registration result.
 
