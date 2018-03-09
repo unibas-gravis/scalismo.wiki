@@ -1,4 +1,3 @@
-
 # Quickstart:
 
 In this document, we will guide you through the task of creating shape models using Gaussian processes,
@@ -31,6 +30,7 @@ be made when needed.
 ```scala
 import scalismo.common._
 import scalismo.geometry._
+import scalismo.mesh.TriangleMesh
 import breeze.linalg.DenseVector
 ```
 
@@ -117,7 +117,7 @@ by the sampler we provide. Here we choose to sample arbitrary points of the mesh
 ```scala
 val sampler = UniformMeshSampler3D(
     referenceMesh, 
-    numberOfPoints = 300)
+    numberOfPoints = 200)
 
 val lowRankGP = LowRankGaussianProcess.approximateGP(
     gp, 
@@ -217,8 +217,8 @@ We are now ready to define Scalismo's registration object.
 Registration is an iterative process. Consequently, we work with the registration using an iterator. We obtain an iterator by 
 calling the `iterator` method, where we also provide a starting position for the iteration (which is in this case the zero vector):
 ```scala
- val initialParameters = DenseVector.zeros[Double](lowRankGP.rank)
- val registrationIterator = registration.iterator(initialParameters)
+ val initialCoefficients = DenseVector.zeros[Double](lowRankGP.rank)
+ val registrationIterator = registration.iterator(initialCoefficients)
 ```
 
 Before running the registration, we change the iterator such that it prints in each iteration to current objective value, 
@@ -246,14 +246,13 @@ You should see in the graphical user interface, how the face mesh slowly adapts 
 The final mesh representation can be obtained by obtaining the transform corresponding to the parameters and to 
 warp the reference mesh with this tranform:
 ```scala
-    val registrationTransformation = transformationSpace.transformForParameters(registrationResult.parameters)
-    val fittedMesh = referenceMesh.transform(registrationTransformation)
+val registrationTransformation = transformationSpace.transformForParameters(registrationResult.parameters)
+val fittedMesh = referenceMesh.transform(registrationTransformation)
 ```
 
+### Working with the registration result
 
-## Working with the registration result
-
-The fittedMesh that we obtained above is a surface that approximates the target surface.  It corresponds to the best representation of the target in the model. For most tasks, this approximation is sufficient. 
+The fittedMesh that we obtained above is a surface that approximates the target surface.  It corresponds to the best representation of the target in the model. For most tasks, this approximation is sufficient.
 However, sometimes, we need an exact representation of the target mesh. This can be achieved by defining a projection function, which projects each point onto its closest point on the target.
 
 ```scala
@@ -268,13 +267,83 @@ Composing the result of the registration with this projection, will give us a ma
 val finalTransformation = registrationTransformation.andThen(projection)
 ```
 
-To check this last point, we warp the reference mesh with the finalTransform and visualize it. Note that the projected target now coincides with the target mesh.
+To check this last point, we warp the reference mesh with the finalTransform and visualize it. Note that the projected target now coincides with the target mesh..
 
 ```scala
-vaö projectedMesh = referenceMesh.transform(finalTransformation)
+val projectedMesh = referenceMesh.transform(finalTransformation)
 val resultGroup = ui.createGroup("result")
 val projectionView = ui.show(resultGroup, projectedMesh, "projection")
 ```
+
+
+### Improving registrations for more complex shapes.
+
+This registration procedure outlined above works reasonably well for simple cases. In complex cases, in particular if you have large
+shape variations, you may find it difficult to find a suitable regularization weight. When you choose the regularization weight
+large, the procedure will result in a nice and smooth mesh, but fails to closely fit the surface. If you choose it small, it may
+result in folds and bad correspondences. In such cases it has proven extremely useful to simply iterate the registration procedure,
+with decreasing regularization weights. In the following we illustrate this procedure. We start by defining a case class, which
+collects all relevant parameters:
+```scala
+ case class RegistrationParameters(regularizationWeight : Double, numberOfIterations : Int, numberOfSampledPoints : Int)
+```
+We put all the registration code into a function, which takes (among others) the registration parameters as an argument.
+```scala
+
+    def doRegistration(
+            lowRankGP : LowRankGaussianProcess[_3D, Vector[_3D]],
+            referenceMesh : TriangleMesh[_3D],
+            targetmesh : TriangleMesh[_3D],
+            registrationParameters : RegistrationParameters,
+            initialCoefficients : DenseVector[Double]
+        ) : DenseVector[Double] =
+    {
+        val transformationSpace = GaussianProcessTransformationSpace(lowRankGP)
+        val fixedImage = referenceMesh.operations.toDistanceImage
+        val movingImage = targetMesh.operations.toDistanceImage
+        val sampler = UniformMeshSampler3D(
+            referenceMesh,
+            registrationParameters.numberOfSampledPoints
+            )
+        val metric = MeanSquaresMetric(
+            fixedImage,
+            movingImage,
+            transformationSpace,
+            sampler
+            )
+        val optimizer = LBFGSOptimizer(registrationParameters.numberOfIterations)
+        val regularizer = L2Regularizer(transformationSpace)
+        val registration = Registration(
+            metric,
+            regularizer,
+            registrationParameters.regularizationWeight,
+            optimizer
+            )
+        val registrationIterator = registration.iterator(initialCoefficients)
+        val visualizingRegistrationIterator = for ((it, itnum) <- registrationIterator.zipWithIndex) yield {
+              println(s"object value in iteration $itnum is ${it.value}")
+              ssmView.shapeModelTransformationView.shapeTransformationView.coefficients = it.parameters
+              it
+        }
+        val registrationResult = visualizingRegistrationIterator.toSeq.last
+        registrationResult.parameters
+    }
+```
+Finally, we define the parameters and run the registration. Note that when we decrease the
+regularization weight, we typically need to sample less points from the surface.
+
+```scala
+    val registrationParameters = Seq(
+        RegistrationParameters(regularizationWeight = 1e-1, numberOfIterations = 20, numberOfSampledPoints = 1000),
+        RegistrationParameters(regularizationWeight = 1e-2, numberOfIterations = 30, numberOfSampledPoints = 1000),
+        RegistrationParameters(regularizationWeight = 1e-4, numberOfIterations = 50, numberOfSampledPoints = 2000),
+        RegistrationParameters(regularizationWeight = 1e-6, numberOfIterations = 50, numberOfSampledPoints = 4000)
+    )
+
+    val finalCoefficients = registrationParameters.foldLeft(initialCoefficients)((modelCoefficients, regParameters) =>
+            doRegistration(lowRankGP, referenceMesh, targetMesh, regParameters, modelCoefficients))
+```
+From this point we use the procedure described above to work with the registration result.
 
 
 
