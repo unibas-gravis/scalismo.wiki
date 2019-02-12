@@ -16,6 +16,6 @@ To port the scripts that you developed in Scalismo Lab to a Scalismo application
 1. Setup a Scala project that makes use of Scalismo as library. Details of this process are described on [this page](https://github.com/unibas-gravis/scalismo/wiki/Setup-a-project-using-Scalismo).
 2. Adapt your Scalismo Lab scripts to fit the newest version of Scalismo.
 
-To help you with the transition, we have ported all the tutorials from ScalismoLab to the latest Scala version. You can find them on this [page](https://unibas-gravis.github.io/scalismo-tutorial). Together with the [API doc](http://unibas-gravis.github.io/scalismo/latest/api/index.html#scalismo.package), this should make it easy to port your existing script and to get you started writing real applications. 
+To help you with the transition, we have ported all the tutorials from ScalismoLab to the latest Scalismo version. You can find them on this [page](https://unibas-gravis.github.io/scalismo-tutorial). Together with the [API doc](http://unibas-gravis.github.io/scalismo/latest/api/index.html#scalismo.package), this should make it easy to port your existing script and to get you started writing real applications. 
 
 In case you have any questions regarding Scalismo, don't hesitate to post them to our [Mailing List](https://groups.google.com/forum/#!forum/scalismo).
